@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="lifeSyncGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="50%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="#ffffff"/>
+  <g fill="none" stroke="url(#lifeSyncGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 30 43 A 34 34 0 0 1 65 26"/>
+    <path d="M 88 41 A 34 34 0 0 1 83 84"/>
+    <path d="M 60 94 A 34 34 0 0 1 27 65"/>
+    <path d="M 38 49 A 24 24 0 0 1 62 36"/>
+    <path d="M 79 47 A 24 24 0 0 1 75 77"/>
+    <path d="M 58 84 A 24 24 0 0 1 36 62"/>
+  </g>
+  <polygon points="73,31 60,21 60,39" fill="#10b981"/>
+  <polygon points="77,91 91,84 78,74" fill="#0d9488"/>
+  <polygon points="27,54 21,69 37,65" fill="#1d4ed8"/>
+</svg>
