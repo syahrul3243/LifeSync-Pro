@@ -34,6 +34,7 @@
       --radius-sm: 8px;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-float: 0 8px 24px rgba(15, 23, 42, 0.16);
     }
 
     *, *::before, *::after {
@@ -164,35 +165,6 @@
       gap: 8px;
     }
 
-    .shift-switch {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px;
-      border-radius: 12px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      gap: 2px;
-    }
-
-    .shift-btn {
-      padding: 6px 12px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .shift-btn.active-s1 {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .shift-btn.active-s2 {
-      background: var(--indigo);
-      color: #ffffff;
-    }
-
     .btn-outline {
       padding: 7px 12px;
       border-radius: 10px;
@@ -213,6 +185,43 @@
       background: #0f172a;
       color: #ffffff;
       border-color: #0f172a;
+    }
+
+    /* FLOATING MODE SHIFT NAV (BOTTOM RIGHT) */
+    .floating-shift-nav {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-float);
+      gap: 4px;
+    }
+
+    .shift-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .shift-btn.active-s1 {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .shift-btn.active-s2 {
+      background: var(--indigo);
+      color: #ffffff;
     }
 
     /* PRIMARY NAV TABS */
@@ -288,7 +297,6 @@
       gap: 8px;
     }
 
-    /* WIDGET & REMINDER DOCK */
     .utility-dock {
       max-width: 1120px;
       width: 100%;
@@ -299,61 +307,10 @@
       gap: 14px;
     }
 
-    .widget-selector-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-top: 12px;
-    }
-
-    .widget-tab-btn {
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--surface-subtle);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .widget-tab-btn:hover {
-      background: #e2e8f0;
-      color: var(--text);
-    }
-
-    .widget-tab-btn.is-selected {
-      background: #0d9488;
-      color: #ffffff;
-      border-color: #0d9488;
-    }
-
-    .widget-preview-box {
-      margin-top: 12px;
-      padding: 14px;
-      border-radius: 14px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-    }
-
-    .widget-mini-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .widget-mini-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 13px;
+    .utility-dock:empty {
+      display: none;
+      margin: 0;
+      padding: 0;
     }
 
     /* MAIN CONTENT */
@@ -362,7 +319,7 @@
       max-width: 1120px;
       width: 100%;
       margin: 0 auto;
-      padding: 18px 16px 36px;
+      padding: 18px 16px 84px;
     }
 
     .section-stack {
@@ -385,6 +342,22 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
+    }
+
+    .matrix-quad-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .matrix-count-badge {
+      flex-shrink: 0;
+      margin-left: auto;
+      min-width: 28px;
+      text-align: center;
     }
 
     .section-title {
@@ -455,25 +428,126 @@
       background: #ffe4e6;
     }
 
-    /* WEEK NAV & SINGLE DAY SELECTOR */
-    .week-nav-bar {
+    /* COMPACT 7-DAY GRID & WEEK NAV BELOW DAYS */
+    .day-compact-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 14px;
+      padding: 8px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .day-compact-btn {
+      padding: 7px 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .day-compact-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .day-compact-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .day-compact-count {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .day-compact-btn.is-all-done {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .day-compact-btn.is-all-done .day-compact-name,
+    .day-compact-btn.is-all-done .day-compact-count {
+      color: #ffffff;
+    }
+
+    .day-compact-btn.is-selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.28);
+    }
+
+    .day-compact-btn.is-selected:not(.is-all-done) {
+      background: var(--accent-soft);
+    }
+
+    .day-compact-btn.is-selected:not(.is-all-done) .day-compact-name,
+    .day-compact-btn.is-selected:not(.is-all-done) .day-compact-count {
+      color: #0369a1;
+    }
+
+    .day-compact-btn.is-selected.is-all-done {
+      background: #047857;
+      border-color: #064e3b;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.35);
+    }
+
+    .week-nav-row {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 14px;
-      padding: 10px 12px;
+      margin-top: 10px;
+      padding: 8px 12px;
       border-radius: 12px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
     }
 
     .week-range-label {
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: left;
+    }
+
+    .week-arrow-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .week-arrow-btn {
+      width: 34px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
       color: var(--text);
-      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .week-arrow-btn:hover {
+      background: #e2e8f0;
+      color: var(--text);
     }
 
     .pill-strip {
@@ -502,7 +576,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .pill-btn:hover {
@@ -510,41 +584,11 @@
       color: var(--text);
     }
 
-    .pill-btn.is-all-done {
-      background: var(--success-soft);
-      color: #065f46;
-      border-color: #34d399;
-      font-weight: 700;
-    }
-
     .pill-btn.active {
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
       font-weight: 700;
-    }
-
-    .pill-btn.active.is-all-done {
-      background: var(--success);
-      color: #ffffff;
-      border-color: var(--success);
-    }
-
-    .pill-count {
-      font-size: 11px;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.08);
-    }
-
-    .pill-btn.is-all-done .pill-count {
-      background: rgba(5, 150, 105, 0.16);
-      color: #065f46;
-    }
-
-    .pill-btn.active .pill-count {
-      background: rgba(255, 255, 255, 0.24);
-      color: #ffffff;
     }
 
     /* FORMS */
@@ -1037,8 +1081,8 @@
     /* TOAST */
     .toast-box {
       position: fixed;
-      bottom: 18px;
-      right: 18px;
+      bottom: 72px;
+      right: 16px;
       z-index: 60;
       display: inline-flex;
       align-items: center;
@@ -1050,7 +1094,7 @@
       font-size: 12px;
       font-weight: 600;
       box-shadow: var(--shadow-md);
-      max-width: calc(100vw - 36px);
+      max-width: calc(100vw - 32px);
     }
 
     .toast-dot {
@@ -1108,11 +1152,6 @@
           </div>
 
           <div class="header-controls">
-            <div class="shift-switch" role="group" aria-label="Pilih Mode Shift">
-              <button type="button" id="btnHeaderShift1" class="shift-btn">Mode Shift 1</button>
-              <button type="button" id="btnHeaderShift2" class="shift-btn">Mode Shift 2</button>
-            </div>
-            <button type="button" id="btnToggleWidgetPanel" class="btn-outline">Widget</button>
             <button type="button" id="btnToggleReminderPanel" class="btn-outline">Pengingat</button>
             <button type="button" id="btnResetDefault" class="btn-outline">Reset Default</button>
           </div>
@@ -1152,32 +1191,8 @@
       </div>
     </header>
 
-    <!-- PANEL WIDGET PER KATEGORI & PENGATURAN NOTIFIKASI -->
+    <!-- PENGATURAN NOTIFIKASI / PENGINGAT TERJADWAL -->
     <div id="utilityDock" class="utility-dock">
-      <!-- Panel Widget Per Kategori -->
-      <div id="widgetPanelCard" class="card hidden" style="border-color:#99f6e4;">
-        <div class="card-header-row">
-          <div>
-            <h2 class="section-title">Widget Fitur Per Kategori</h2>
-            <p class="section-subtitle">
-              Pilih widget sesuai kategori fitur yang ingin dipantau cepat tanpa berpindah penuh dari halaman aktif.
-            </p>
-          </div>
-          <button type="button" id="btnCloseWidgetPanel" class="btn-secondary">Tutup</button>
-        </div>
-
-        <div id="widgetCategorySelector" class="widget-selector-strip" role="tablist" aria-label="Pilih Widget Kategori">
-          <button type="button" data-widget="jadwal" class="widget-tab-btn is-selected">Widget Jadwal</button>
-          <button type="button" data-widget="habit" class="widget-tab-btn">Widget Habit</button>
-          <button type="button" data-widget="keuangan" class="widget-tab-btn">Widget Manajemen Keuangan</button>
-          <button type="button" data-widget="horizon" class="widget-tab-btn">Widget Target &amp; Horizon</button>
-          <button type="button" data-widget="prioritas" class="widget-tab-btn">Widget Prioritas Tugas</button>
-        </div>
-
-        <div id="widgetContentBox" class="widget-preview-box"></div>
-      </div>
-
-      <!-- Panel Pengaturan Notifikasi / Pengingat Terjadwal -->
       <div id="reminderPanelCard" class="card hidden" style="border-color:#bae6fd;">
         <div class="card-header-row">
           <div>
@@ -1238,22 +1253,24 @@
             </div>
           </div>
 
-          <!-- Navigasi Minggu Sebelumnya & Minggu Selanjutnya -->
-          <div class="week-nav-bar">
-            <button type="button" id="btnPrevWeek" class="btn-secondary">&lt; Minggu Sebelumnya</button>
-            <span id="weekRangeLabel" class="week-range-label">Minggu Ini</span>
-            <button type="button" id="btnNextWeek" class="btn-secondary">Minggu Selanjutnya &gt;</button>
+          <!-- Baris Hari Kompak (Sen - Min) -->
+          <div id="daySelectorBar" class="day-compact-grid" role="tablist" aria-label="Pilih Hari">
+            <button type="button" data-day="senin" class="day-compact-btn">Sen</button>
+            <button type="button" data-day="selasa" class="day-compact-btn">Sel</button>
+            <button type="button" data-day="rabu" class="day-compact-btn">Rab</button>
+            <button type="button" data-day="kamis" class="day-compact-btn">Kam</button>
+            <button type="button" data-day="jumat" class="day-compact-btn">Jum</button>
+            <button type="button" data-day="sabtu" class="day-compact-btn">Sab</button>
+            <button type="button" data-day="minggu" class="day-compact-btn">Min</button>
           </div>
 
-          <!-- Satu Baris Selector Hari (Senin - Minggu) -->
-          <div id="daySelectorBar" class="pill-strip" style="margin-top:12px;" role="tablist" aria-label="Pilih Hari">
-            <button type="button" data-day="senin" class="day-pill-btn pill-btn">Senin</button>
-            <button type="button" data-day="selasa" class="day-pill-btn pill-btn">Selasa</button>
-            <button type="button" data-day="rabu" class="day-pill-btn pill-btn">Rabu</button>
-            <button type="button" data-day="kamis" class="day-pill-btn pill-btn">Kamis</button>
-            <button type="button" data-day="jumat" class="day-pill-btn pill-btn">Jumat</button>
-            <button type="button" data-day="sabtu" class="day-pill-btn pill-btn">Sabtu</button>
-            <button type="button" data-day="minggu" class="day-pill-btn pill-btn">Minggu</button>
+          <!-- Navigasi Minggu di Bawah Hari: Keterangan Tanggal di Kiri, Panah Kiri/Kanan di Kanan -->
+          <div class="week-nav-row">
+            <span id="weekRangeLabel" class="week-range-label">Minggu Ini • 30 Nov – 6 Des 2026</span>
+            <div class="week-arrow-group">
+              <button type="button" id="btnPrevWeek" class="week-arrow-btn" aria-label="Minggu Sebelumnya" title="Minggu Sebelumnya">&larr;</button>
+              <button type="button" id="btnNextWeek" class="week-arrow-btn" aria-label="Minggu Selanjutnya" title="Minggu Selanjutnya">&rarr;</button>
+            </div>
           </div>
         </div>
 
@@ -1501,49 +1518,49 @@
 
         <div class="matrix-grid">
           <div class="card" style="border-color:#fecdd3;">
-            <div class="card-header-row" style="padding-bottom:10px;border-bottom:1px solid #ffe4e6;">
+            <div class="matrix-quad-header" style="border-bottom-color:#ffe4e6;">
               <div>
                 <span class="cat-badge" style="background:#fff1f2;color:#be123c;border-color:#fecdd3;">Urgent &amp; Important</span>
                 <h3 style="margin:6px 0 2px;font-size:15px;font-weight:700;">Kerjakan Sekarang</h3>
                 <p class="habit-meta">Kewajiban mendesak hari ini, shift, kuliah, &amp; bekal.</p>
               </div>
-              <span id="matrixCount-q1" class="cat-badge" style="background:#fff1f2;color:#be123c;">0</span>
+              <span id="matrixCount-q1" class="cat-badge matrix-count-badge" style="background:#fff1f2;color:#be123c;">0</span>
             </div>
             <div id="matrixList-q1" class="timeline-list" style="margin-top:12px;"></div>
           </div>
 
           <div class="card" style="border-color:#bae6fd;">
-            <div class="card-header-row" style="padding-bottom:10px;border-bottom:1px solid #e0f2fe;">
+            <div class="matrix-quad-header" style="border-bottom-color:#e0f2fe;">
               <div>
                 <span class="cat-badge" style="background:#f0f9ff;color:#0369a1;border-color:#bae6fd;">Not Urgent &amp; Important</span>
                 <h3 style="margin:6px 0 2px;font-size:15px;font-weight:700;">Jadwalkan &amp; Fokus</h3>
                 <p class="habit-meta">Tidur teratur, pemulihan fisik, pos keuangan, &amp; pengembangan diri.</p>
               </div>
-              <span id="matrixCount-q2" class="cat-badge" style="background:#f0f9ff;color:#0369a1;">0</span>
+              <span id="matrixCount-q2" class="cat-badge matrix-count-badge" style="background:#f0f9ff;color:#0369a1;">0</span>
             </div>
             <div id="matrixList-q2" class="timeline-list" style="margin-top:12px;"></div>
           </div>
 
           <div class="card" style="border-color:#fde68a;">
-            <div class="card-header-row" style="padding-bottom:10px;border-bottom:1px solid #fef3c7;">
+            <div class="matrix-quad-header" style="border-bottom-color:#fef3c7;">
               <div>
                 <span class="cat-badge" style="background:#fffbeb;color:#92400e;border-color:#fde68a;">Urgent &amp; Not Important</span>
                 <h3 style="margin:6px 0 2px;font-size:15px;font-weight:700;">Batasi Waktu</h3>
                 <p class="habit-meta">Interupsi ringan atau pesan masuk yang kurang berdampak utama.</p>
               </div>
-              <span id="matrixCount-q3" class="cat-badge" style="background:#fffbeb;color:#92400e;">0</span>
+              <span id="matrixCount-q3" class="cat-badge matrix-count-badge" style="background:#fffbeb;color:#92400e;">0</span>
             </div>
             <div id="matrixList-q3" class="timeline-list" style="margin-top:12px;"></div>
           </div>
 
           <div class="card">
-            <div class="card-header-row" style="padding-bottom:10px;border-bottom:1px solid #f1f5f9;">
+            <div class="matrix-quad-header">
               <div>
                 <span class="cat-badge" style="background:#f1f5f9;color:#334155;border-color:#e2e8f0;">Not Urgent &amp; Not Important</span>
                 <h3 style="margin:6px 0 2px;font-size:15px;font-weight:700;">Eliminasi Distraksi</h3>
                 <p class="habit-meta">Scroll tanpa arah larut malam, overthinking, &amp; pemicu kebiasaan buruk.</p>
               </div>
-              <span id="matrixCount-q4" class="cat-badge" style="background:#f1f5f9;color:#334155;">0</span>
+              <span id="matrixCount-q4" class="cat-badge matrix-count-badge" style="background:#f1f5f9;color:#334155;">0</span>
             </div>
             <div id="matrixList-q4" class="timeline-list" style="margin-top:12px;"></div>
           </div>
@@ -1597,7 +1614,7 @@
             <div style="padding:14px;border-radius:12px;background:var(--surface-subtle);border:1px solid var(--border);">
               <span class="stat-label">Penambahan Saldo Bulan Ini</span>
               <p id="recapMonthTopup" class="stat-value" style="color:#047857;">Rp 0</p>
-              <span id="recapMonthTopupCount" class="stat-sub">0 transaksi top up</span>
+              <span id="recapMonthTopupCount" class="stat-sub">0 transaksi penambahan</span>
             </div>
             <div style="padding:14px;border-radius:12px;background:var(--surface-subtle);border:1px solid var(--border);">
               <span class="stat-label">Selisih Arus Kas Bulanan</span>
@@ -1628,7 +1645,7 @@
             <div>
               <h3 style="margin:0;font-size:16px;font-weight:800;">Recap Progres Habit Bulanan</h3>
               <p id="recapHabitSubtitle" class="section-subtitle">
-                Klik tanggal 1–akhir bulan pada kalender mini tiap habit untuk menandai atau mengoreksi progres harian.
+                Klik tanggal 1–akhir bulan pada kalender mini tiap habit untuk menandai atau mengoreksi checklist harian.
               </p>
             </div>
             <span id="recapHabitComparisonBadge" class="delta-pill delta-flat">vs Bulan Lalu: 0%</span>
@@ -1661,6 +1678,12 @@
         </div>
       </section>
     </main>
+
+    <!-- NAVIGASI MELAYANG MODE SHIFT (POJOK KANAN BAWAH) -->
+    <div class="floating-shift-nav" role="group" aria-label="Pilih Mode Shift">
+      <button type="button" id="btnHeaderShift1" class="shift-btn">Mode Shift 1</button>
+      <button type="button" id="btnHeaderShift2" class="shift-btn">Mode Shift 2</button>
+    </div>
   </div>
 
   <!-- TOAST -->
@@ -1691,6 +1714,15 @@
         jumat: 'Jumat',
         sabtu: 'Sabtu',
         minggu: 'Minggu'
+      };
+      const DAY_SHORT_LABELS = {
+        senin: 'Sen',
+        selasa: 'Sel',
+        rabu: 'Rab',
+        kamis: 'Kam',
+        jumat: 'Jum',
+        sabtu: 'Sab',
+        minggu: 'Min'
       };
 
       const MONTH_NAMES = [
@@ -1758,7 +1790,7 @@
 
       function getWeekMonday(baseDate = new Date(), weekOffset = 0) {
         const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
-        const day = d.getDay(); // 0 = Minggu, 1 = Senin
+        const day = d.getDay();
         const diffToMonday = day === 0 ? -6 : 1 - day;
         d.setDate(d.getDate() + diffToMonday + weekOffset * 7);
         return d;
@@ -2096,8 +2128,6 @@
         activeNav: 'jadwal',
         selectedDay: getTodayDayKey(),
         weekOffset: 0,
-        activeWidget: 'jadwal',
-        showWidgetPanel: false,
         showReminderPanel: false,
         activeHorizon: 'today',
         horizonSearch: '',
@@ -2206,12 +2236,8 @@
         btnS1.className = isS1 ? 'shift-btn active-s1' : 'shift-btn';
         btnS2.className = !isS1 ? 'shift-btn active-s2' : 'shift-btn';
 
-        const btnWidgetToggle = document.getElementById('btnToggleWidgetPanel');
         const btnReminderToggle = document.getElementById('btnToggleReminderPanel');
-        btnWidgetToggle.className = state.showWidgetPanel ? 'btn-outline is-open' : 'btn-outline';
         btnReminderToggle.className = state.showReminderPanel ? 'btn-outline is-open' : 'btn-outline';
-
-        document.getElementById('widgetPanelCard').classList.toggle('hidden', !state.showWidgetPanel);
         document.getElementById('reminderPanelCard').classList.toggle('hidden', !state.showReminderPanel);
 
         document.querySelectorAll('.nav-tab').forEach((tab) => {
@@ -2225,164 +2251,6 @@
           if (sec === state.activeNav) el.classList.remove('hidden');
           else el.classList.add('hidden');
         });
-      }
-
-      // WIDGET PER KATEGORI FITUR
-      function renderWidgetPanel() {
-        if (!state.showWidgetPanel) return;
-
-        document.querySelectorAll('.widget-tab-btn').forEach((btn) => {
-          btn.className = btn.dataset.widget === state.activeWidget
-            ? 'widget-tab-btn is-selected'
-            : 'widget-tab-btn';
-        });
-
-        const box = document.getElementById('widgetContentBox');
-        const wType = state.activeWidget;
-
-        if (wType === 'jadwal') {
-          const mode = state.data.shiftMode;
-          const items = (state.data.schedules[mode] && state.data.schedules[mode][state.selectedDay]) || [];
-          const doneCount = items.filter((i) => i.done).length;
-          const nextItem = items.find((i) => !i.done) || items[0];
-          box.innerHTML = `
-            <div class="card-header-row">
-              <div>
-                <span class="cat-badge" style="background:#e0f2fe;color:#0369a1;">Widget Jadwal • ${DAY_LABELS[state.selectedDay]}</span>
-                <h3 style="margin:6px 0 2px;font-size:15px;font-weight:800;">Progres Jadwal: ${doneCount}/${items.length} Terceklist</h3>
-                <p class="habit-meta">${nextItem ? `Berikutnya: ${escapeHtml(nextItem.time)} — ${escapeHtml(nextItem.title)}` : 'Tidak ada jadwal pada hari ini.'}</p>
-              </div>
-              <button type="button" id="btnJumpToJadwal" class="btn-secondary">Buka Tab Jadwal</button>
-            </div>
-            <div class="widget-mini-list">
-              ${items.slice(0, 3).map((it) => `
-                <div class="widget-mini-item">
-                  <span><strong>${escapeHtml(it.time)}</strong> • ${escapeHtml(it.title)}</span>
-                  <span class="cat-badge" style="background:${it.done ? '#ecfdf5' : '#f1f5f9'};color:${it.done ? '#065f46' : '#475569'};">${it.done ? 'Selesai' : 'Belum'}</span>
-                </div>
-              `).join('') || '<div class="widget-mini-item">Belum ada blok jadwal.</div>'}
-            </div>
-          `;
-          const jumpBtn = document.getElementById('btnJumpToJadwal');
-          if (jumpBtn) jumpBtn.addEventListener('click', () => { state.activeNav = 'jadwal'; renderAll(); });
-          return;
-        }
-
-        if (wType === 'habit') {
-          const habits = state.data.habits || [];
-          let totalChecks = 0;
-          habits.forEach((h) => (h.days || []).forEach((d) => { if (d) totalChecks += 1; }));
-          const maxChecks = habits.length * 7;
-          const pct = maxChecks > 0 ? Math.round((totalChecks / maxChecks) * 100) : 0;
-          box.innerHTML = `
-            <div class="card-header-row">
-              <div>
-                <span class="cat-badge" style="background:#ecfdf5;color:#065f46;">Widget Habit</span>
-                <h3 style="margin:6px 0 2px;font-size:15px;font-weight:800;">Skor Habit Mingguan: ${pct}% (${totalChecks}/${maxChecks})</h3>
-                <p class="habit-meta">${habits.length} kebiasaan aktif dipantau setiap hari.</p>
-              </div>
-              <button type="button" id="btnJumpToHabit" class="btn-secondary">Buka Habit Tracker</button>
-            </div>
-            <div class="widget-mini-list">
-              ${habits.slice(0, 3).map((h) => {
-                const c = (h.days || []).filter(Boolean).length;
-                return `
-                  <div class="widget-mini-item">
-                    <span>${escapeHtml(h.name)}</span>
-                    <strong style="color:#059669;">${c}/7 hari</strong>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          `;
-          const jumpBtn = document.getElementById('btnJumpToHabit');
-          if (jumpBtn) jumpBtn.addEventListener('click', () => { state.activeNav = 'habit'; renderAll(); });
-          return;
-        }
-
-        if (wType === 'keuangan') {
-          const budgets = state.data.budgets || [];
-          let alloc = 0;
-          let used = 0;
-          budgets.forEach((b) => {
-            alloc += Number(b.allocated) || 0;
-            used += Number(b.used) || 0;
-          });
-          const rem = alloc - used;
-          box.innerHTML = `
-            <div class="card-header-row">
-              <div>
-                <span class="cat-badge" style="background:#fffbeb;color:#92400e;">Widget Manajemen Keuangan</span>
-                <h3 style="margin:6px 0 2px;font-size:15px;font-weight:800;">Total Sisa Saldo: ${formatRupiah(rem)}</h3>
-                <p class="habit-meta">Anggaran ${formatRupiah(alloc)} • Terpakai ${formatRupiah(used)}</p>
-              </div>
-              <button type="button" id="btnJumpToKeuangan" class="btn-secondary">Buka Keuangan</button>
-            </div>
-            <div class="widget-mini-list">
-              ${budgets.slice(0, 3).map((b) => {
-                const s = (Number(b.allocated) || 0) - (Number(b.used) || 0);
-                return `
-                  <div class="widget-mini-item">
-                    <span>${escapeHtml(b.name)}</span>
-                    <strong style="color:${s < 0 ? '#be123c' : '#047857'};">Sisa ${formatRupiah(s)}</strong>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          `;
-          const jumpBtn = document.getElementById('btnJumpToKeuangan');
-          if (jumpBtn) jumpBtn.addEventListener('click', () => { state.activeNav = 'keuangan'; renderAll(); });
-          return;
-        }
-
-        if (wType === 'horizon') {
-          const todayItems = state.data.horizons.today || [];
-          const doneToday = todayItems.filter((x) => x.completed).length;
-          box.innerHTML = `
-            <div class="card-header-row">
-              <div>
-                <span class="cat-badge" style="background:#eef2ff;color:#3730a3;">Widget Target &amp; Horizon</span>
-                <h3 style="margin:6px 0 2px;font-size:15px;font-weight:800;">Today List: ${doneToday}/${todayItems.length} Selesai</h3>
-                <p class="habit-meta">Fokus langkah nyata hari ini sebelum target mingguan &amp; bulanan.</p>
-              </div>
-              <button type="button" id="btnJumpToHorizon" class="btn-secondary">Buka Target &amp; Horizon</button>
-            </div>
-            <div class="widget-mini-list">
-              ${todayItems.slice(0, 3).map((t) => `
-                <div class="widget-mini-item">
-                  <span>${escapeHtml(t.text)}</span>
-                  <span class="cat-badge" style="background:${t.completed ? '#ecfdf5' : '#f1f5f9'};color:${t.completed ? '#065f46' : '#475569'};">${t.completed ? 'Selesai' : 'Aktif'}</span>
-                </div>
-              `).join('')}
-            </div>
-          `;
-          const jumpBtn = document.getElementById('btnJumpToHorizon');
-          if (jumpBtn) jumpBtn.addEventListener('click', () => { state.activeNav = 'horizon'; renderAll(); });
-          return;
-        }
-
-        const q1Items = state.data.matrix.q1 || [];
-        const q2Items = state.data.matrix.q2 || [];
-        box.innerHTML = `
-          <div class="card-header-row">
-            <div>
-              <span class="cat-badge" style="background:#fff1f2;color:#be123c;">Widget Prioritas Tugas</span>
-              <h3 style="margin:6px 0 2px;font-size:15px;font-weight:800;">Q1 Mendesak &amp; Penting: ${q1Items.length} Tugas • Q2 Fokus: ${q2Items.length} Tugas</h3>
-              <p class="habit-meta">Prioritas utama agar energi tidak habis di luar jalur.</p>
-            </div>
-            <button type="button" id="btnJumpToPrioritas" class="btn-secondary">Buka Prioritas Tugas</button>
-          </div>
-          <div class="widget-mini-list">
-            ${q1Items.slice(0, 3).map((m) => `
-              <div class="widget-mini-item">
-                <span><strong>[Q1]</strong> ${escapeHtml(m.text)}</span>
-                <span class="cat-badge" style="background:${m.completed ? '#ecfdf5' : '#fff1f2'};color:${m.completed ? '#065f46' : '#be123c'};">${m.completed ? 'Selesai' : 'Prioritas'}</span>
-              </div>
-            `).join('') || '<div class="widget-mini-item">Belum ada tugas Q1.</div>'}
-          </div>
-        `;
-        const jumpBtn = document.getElementById('btnJumpToPrioritas');
-        if (jumpBtn) jumpBtn.addEventListener('click', () => { state.activeNav = 'prioritas'; renderAll(); });
       }
 
       // NOTIFIKASI / PENGINGAT TERJADWAL
@@ -2461,7 +2329,7 @@
         }
       }
 
-      // 1. JADWAL SAYA (1 BARIS HARI + MINGGU SEBELUMNYA/SELANJUTNYA + WARNA HARI SAAT SEMUA TERCEKLIST)
+      // 1. JADWAL SAYA (HARI KOMPAK + WARNA HIJAU SAAT SEMUA TERCEKLIST + NAVIGASI MINGGU DI BAWAH)
       function renderJadwalSection() {
         const mode = state.data.shiftMode;
         const badge = document.getElementById('jadwalShiftBadge');
@@ -2477,30 +2345,27 @@
           badge.style.borderColor = '#c7d2fe';
         }
 
-        // Rentang tanggal minggu aktif (Senin - Minggu)
         const mondayDate = getWeekMonday(new Date(), state.weekOffset);
         const sundayDate = new Date(mondayDate.getFullYear(), mondayDate.getMonth(), mondayDate.getDate() + 6);
         const rangeText = `${mondayDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })} – ${sundayDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}`;
         const offsetPrefix = state.weekOffset === 0 ? 'Minggu Ini' : (state.weekOffset < 0 ? `Minggu (${state.weekOffset})` : `Minggu (+${state.weekOffset})`);
         document.getElementById('weekRangeLabel').textContent = `${offsetPrefix} • ${rangeText}`;
 
-        // Update satu baris tombol hari (Senin - Minggu) & ubah warna jika semua jadwal pada hari itu terceklist
-        document.querySelectorAll('.day-pill-btn').forEach((btn, idx) => {
+        document.querySelectorAll('.day-compact-btn').forEach((btn, idx) => {
           const dKey = btn.dataset.day;
           const dayItems = (state.data.schedules[mode] && state.data.schedules[mode][dKey]) || [];
           const doneCount = dayItems.filter((x) => x.done).length;
           const totalCount = dayItems.length;
           const allDone = totalCount > 0 && doneCount === totalCount;
-          const isActive = dKey === state.selectedDay;
+          const isSelected = dKey === state.selectedDay;
 
-          const dayDate = new Date(mondayDate.getFullYear(), mondayDate.getMonth(), mondayDate.getDate() + idx);
-          const dayNum = dayDate.getDate();
-
-          const classes = ['day-pill-btn', 'pill-btn'];
+          const classes = ['day-compact-btn'];
           if (allDone) classes.push('is-all-done');
-          if (isActive) classes.push('active');
+          if (isSelected) classes.push('is-selected');
           btn.className = classes.join(' ');
-          btn.innerHTML = `<span>${DAY_LABELS[dKey]} ${dayNum}</span><span class="pill-count">${allDone ? '✓ ' : ''}${doneCount}/${totalCount}</span>`;
+          btn.setAttribute('aria-selected', String(isSelected));
+          btn.innerHTML = `<span class="day-compact-name">${DAY_SHORT_LABELS[dKey]}</span><span class="day-compact-count">${allDone ? '✓ ' : ''}${doneCount}/${totalCount}</span>`;
+          void idx;
         });
 
         const list = (state.data.schedules[mode] && state.data.schedules[mode][state.selectedDay]) || [];
@@ -2529,7 +2394,6 @@
             item.done = cb.checked;
             saveState('Status jadwal diperbarui');
             renderJadwalSection();
-            renderWidgetPanel();
           });
 
           const info = document.createElement('div');
@@ -2595,7 +2459,6 @@
             state.data.schedules[mode][state.selectedDay] = list.filter((x) => x.id !== item.id);
             saveState('Blok jadwal dihapus');
             renderJadwalSection();
-            renderWidgetPanel();
           });
 
           actions.appendChild(editBtn);
@@ -2669,7 +2532,6 @@
             state.data.habits = state.data.habits.filter((x) => x.id !== habit.id);
             saveState('Kebiasaan dihapus');
             renderHabitSection();
-            renderWidgetPanel();
           });
 
           rightControls.appendChild(streakBadge);
@@ -2696,7 +2558,6 @@
               habit.history[todayIso] = habit.days[idx];
               saveState('Progres habit disimpan');
               renderHabitSection();
-              renderWidgetPanel();
             });
 
             daysGrid.appendChild(dayBtn);
@@ -2798,7 +2659,6 @@
               state.data.budgets = state.data.budgets.filter((x) => x.id !== b.id);
               saveState('Pos keuangan dihapus');
               renderKeuanganSection();
-              renderWidgetPanel();
             });
 
             grid.appendChild(card);
@@ -2912,7 +2772,6 @@
             item.completed = cb.checked;
             saveState('Status target diperbarui');
             renderHorizonSection();
-            renderWidgetPanel();
           });
 
           const textBox = document.createElement('div');
@@ -2940,7 +2799,6 @@
             state.data.horizons[key] = state.data.horizons[key].filter((x) => x.id !== item.id);
             saveState('Target dihapus');
             renderHorizonSection();
-            renderWidgetPanel();
           });
 
           row.appendChild(left);
@@ -2979,7 +2837,6 @@
               task.completed = cb.checked;
               saveState('Status tugas diperbarui');
               renderPrioritasSection();
-              renderWidgetPanel();
             });
 
             const txt = document.createElement('p');
@@ -2999,7 +2856,6 @@
               state.data.matrix[qKey] = state.data.matrix[qKey].filter((t) => t.id !== task.id);
               saveState('Tugas dihapus');
               renderPrioritasSection();
-              renderWidgetPanel();
             });
 
             row.appendChild(left);
@@ -3233,7 +3089,6 @@
 
       function renderAll() {
         renderHeaderAndNav();
-        renderWidgetPanel();
         renderReminderPanel();
         if (state.activeNav === 'jadwal') renderJadwalSection();
         else if (state.activeNav === 'habit') renderHabitSection();
@@ -3267,26 +3122,6 @@
           }
         });
 
-        // Widget Panel Toggle & Tabs
-        document.getElementById('btnToggleWidgetPanel').addEventListener('click', () => {
-          state.showWidgetPanel = !state.showWidgetPanel;
-          renderHeaderAndNav();
-          renderWidgetPanel();
-        });
-
-        document.getElementById('btnCloseWidgetPanel').addEventListener('click', () => {
-          state.showWidgetPanel = false;
-          renderHeaderAndNav();
-        });
-
-        document.querySelectorAll('.widget-tab-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.activeWidget = btn.dataset.widget;
-            renderWidgetPanel();
-          });
-        });
-
-        // Reminder Panel Toggle & Actions
         document.getElementById('btnToggleReminderPanel').addEventListener('click', () => {
           state.showReminderPanel = !state.showReminderPanel;
           renderHeaderAndNav();
@@ -3358,7 +3193,7 @@
           );
         });
 
-        // Jadwal (Minggu Sebelumnya / Minggu Selanjutnya + Pilih Hari)
+        // Jadwal (Pilih Hari + Minggu Sebelumnya / Minggu Selanjutnya)
         document.getElementById('btnPrevWeek').addEventListener('click', () => {
           state.weekOffset -= 1;
           renderJadwalSection();
@@ -3369,12 +3204,11 @@
           renderJadwalSection();
         });
 
-        document.querySelectorAll('.day-pill-btn').forEach((btn) => {
+        document.querySelectorAll('.day-compact-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.selectedDay = btn.dataset.day;
             document.getElementById('scheduleForm').classList.add('hidden');
             renderJadwalSection();
-            renderWidgetPanel();
           });
         });
 
@@ -3401,7 +3235,6 @@
           list.forEach((item) => { item.done = false; });
           saveState('Centang jadwal hari ini direset');
           renderJadwalSection();
-          renderWidgetPanel();
         });
 
         document.getElementById('scheduleForm').addEventListener('submit', (e) => {
@@ -3433,7 +3266,6 @@
 
           document.getElementById('scheduleForm').classList.add('hidden');
           renderJadwalSection();
-          renderWidgetPanel();
         });
 
         // Habit
@@ -3456,7 +3288,6 @@
           document.getElementById('habitTargetInput').value = '';
           saveState('Kebiasaan baru ditambahkan');
           renderHabitSection();
-          renderWidgetPanel();
         });
 
         document.getElementById('btnResetHabitWeek').addEventListener('click', () => {
@@ -3465,7 +3296,6 @@
           });
           saveState('Centang habit minggu ini direset');
           renderHabitSection();
-          renderWidgetPanel();
         });
 
         // Keuangan
@@ -3505,7 +3335,6 @@
 
           document.getElementById('budgetForm').classList.add('hidden');
           renderKeuanganSection();
-          renderWidgetPanel();
         });
 
         document.getElementById('btnCancelQuickTx').addEventListener('click', () => {
@@ -3543,7 +3372,6 @@
           document.getElementById('budgetQuickTxForm').classList.add('hidden');
           saveState(mode === 'spend' ? 'Pemakaian dana dicatat' : 'Saldo pos ditambahkan');
           renderKeuanganSection();
-          renderWidgetPanel();
         });
 
         document.getElementById('btnClearBudgetLogs').addEventListener('click', () => {
@@ -3585,7 +3413,6 @@
           document.getElementById('horizonNoteInput').value = '';
           saveState('Target baru ditambahkan');
           renderHorizonSection();
-          renderWidgetPanel();
         });
 
         // Prioritas
@@ -3603,7 +3430,6 @@
           document.getElementById('matrixTaskInput').value = '';
           saveState('Tugas prioritas ditambahkan');
           renderPrioritasSection();
-          renderWidgetPanel();
         });
 
         // Recap Bulanan
