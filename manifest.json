@@ -1,0 +1,20 @@
+{
+  "name": "LifeSync Pro — Sistem Manajemen Diri & Produktivitas Pribadi",
+  "short_name": "LifeSync Pro",
+  "description": "Aplikasi produktivitas pribadi offline-first untuk mengelola jadwal shift, habit tracker, keuangan, project, catatan harian, target horizon, dan prioritas tugas.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "lang": "id-ID",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

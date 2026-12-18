@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+  <title>LifeSync Pro — Sistem Manajemen Diri &amp; Produktivitas Pribadi</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --bg-elevated: #111114;
+      --surface: linear-gradient(155deg, #18181b 0%, #121215 60%, #0e0e11 100%);
+      --surface-solid: #18181b;
+      --surface-subtle: rgba(255, 255, 255, 0.035);
+      --surface-tint: rgba(244, 244, 245, 0.08);
+      --text: #f4f4f5;
+      --text-muted: #d4d4d8;
+      --text-soft: #a1a1aa;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --accent: #e4e4e7;
+      --accent-hover: #ffffff;
+      --accent-soft: rgba(255, 255, 255, 0.12);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --warning: #a1a1aa;
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.16);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.18);
+      --radius-xl: 22px;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.9), 0 0 24px rgba(255, 255, 255, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #09090b;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.045) 0%, transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(161, 161, 170, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 50% 92%, rgba(255, 255, 255, 0.03) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 0;
+    }
+
+    /* AMBIENT ORNAMENT LAYER */
+    .ambient-ornaments {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.25;
+    }
+
+    .orb-1 {
+      width: 360px;
+      height: 360px;
+      top: -100px;
+      left: -80px;
+      background: radial-gradient(circle, #52525b 0%, transparent 70%);
+    }
+
+    .orb-2 {
+      width: 320px;
+      height: 320px;
+      bottom: 6%;
+      right: -80px;
+      background: radial-gradient(circle, #3f3f46 0%, transparent 72%);
+    }
+
+    .geo-ring {
+      position: absolute;
+      top: 110px;
+      right: 4%;
+      width: 240px;
+      height: 240px;
+      opacity: 0.14;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 9, 11, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.72);
+    }
+
+    .header-accent-bar {
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, #27272a 0%, #a1a1aa 35%, #f4f4f5 50%, #a1a1aa 65%, #27272a 100%);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #27272a 0%, #111114 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .brand-text-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      background: linear-gradient(90deg, #ffffff 0%, #d4d4d8 60%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--text);
+    }
+
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+
+    .offline-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+    }
+
+    .header-date {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: var(--text-soft);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(24, 24, 27, 0.85);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: all 0.16s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+
+    .btn-outline.is-open {
+      background: #f4f4f5;
+      color: #09090b;
+      border-color: #ffffff;
+    }
+
+    @media (max-width: 600px) {
+      .header-top {
+        flex-wrap: wrap;
+      }
+      .header-controls {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+
+    /* MODERN GLASSMORPHIC SEGMENTED PILL NAV */
+    .main-nav {
+      margin-top: 10px;
+      padding: 5px;
+      border-radius: 16px;
+      background: rgba(24, 24, 27, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 20px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .main-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-soft);
+      background: transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-tab svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f4f4f5;
+    }
+
+    .nav-tab.is-active {
+      background: #f4f4f5;
+      color: #09090b;
+      font-weight: 700;
+      box-shadow: 0 3px 12px rgba(255, 255, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e4e4e7;
+    }
+
+    .nav-tab.is-active .nav-badge {
+      background: #18181b;
+      color: #f4f4f5;
+    }
+
+    .nav-badge.hidden {
+      display: none !important;
+    }
+
+    /* FLOATING MODE SHIFT NAV */
+    .floating-shift-nav {
+      position: fixed;
+      right: 16px;
+      bottom: 28px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(18, 18, 21, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: var(--shadow-float);
+      gap: 4px;
+    }
+
+    .shift-btn {
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .shift-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .shift-btn.active-s1 {
+      background: #f4f4f5;
+      color: #09090b;
+      box-shadow: 0 3px 12px rgba(255, 255, 255, 0.16);
+    }
+
+    .shift-btn.active-s2 {
+      background: #3f3f46;
+      color: #ffffff;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    /* SYSTEM BANNER */
+    .system-banner {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .system-banner.info { background: rgba(39, 39, 42, 0.9); border-color: rgba(255, 255, 255, 0.24); color: #f4f4f5; }
+    .system-banner.warning { background: rgba(39, 39, 42, 0.95); border-color: rgba(251, 191, 36, 0.4); color: #fef3c7; }
+    .system-banner.success { background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.4); color: #d1fae5; }
+    .system-banner.error { background: rgba(244, 63, 94, 0.18); border-color: rgba(251, 113, 133, 0.4); color: #ffe4e6; }
+
+    .banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .utility-dock {
+      max-width: 1120px;
+      width: 100%;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .utility-dock:empty {
+      display: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 16px 104px;
+    }
+
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* CARDS */
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 18px;
+      right: 18px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .card-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #f4f4f5 0%, #71717a 100%);
+      flex-shrink: 0;
+    }
+
+    .section-subtitle {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--text-soft);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #09090b;
+      background: #f4f4f5;
+      border: 1px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-success-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+      transition: all 0.16s ease;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+
+    .btn-danger-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fda4af;
+      background: rgba(225, 29, 72, 0.15);
+      border: 1px solid rgba(251, 113, 133, 0.32);
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-danger-soft:hover {
+      background: rgba(225, 29, 72, 0.28);
+      color: #ffffff;
+    }
+
+    /* COMPACT 7-DAY GRID & WEEK NAV */
+    .day-compact-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 14px;
+      padding: 8px;
+      border-radius: 13px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid var(--border);
+    }
+
+    .day-compact-btn {
+      padding: 8px 3px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(24, 24, 27, 0.85);
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+      transition: all 0.15s ease;
+    }
+
+    .day-compact-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .day-compact-name { font-size: 11px; font-weight: 700; line-height: 1.2; }
+    .day-compact-count { font-size: 11px; font-weight: 800; color: var(--text-soft); line-height: 1.2; }
+
+    .day-compact-btn.is-all-done {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      border-color: #34d399;
+      color: #ffffff;
+    }
+    .day-compact-btn.is-all-done .day-compact-name,
+    .day-compact-btn.is-all-done .day-compact-count { color: #ffffff; }
+
+    .day-compact-btn.is-selected {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+    }
+    .day-compact-btn.is-selected:not(.is-all-done) {
+      background: #f4f4f5;
+      color: #09090b;
+    }
+    .day-compact-btn.is-selected:not(.is-all-done) .day-compact-name,
+    .day-compact-btn.is-selected:not(.is-all-done) .day-compact-count { color: #09090b; }
+
+    .week-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid var(--border);
+    }
+
+    .week-range-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .week-arrow-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .week-arrow-btn {
+      width: 34px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(24, 24, 27, 0.9);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .week-arrow-btn:hover {
+      background: #f4f4f5;
+      color: #09090b;
+    }
+
+    /* FORMS */
+    .form-panel {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, #1f1f23 0%, #141417 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .col-12 { grid-column: span 12; }
+    .col-8 { grid-column: span 8; }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+    .col-3 { grid-column: span 3; }
+    .col-2 { grid-column: span 2; }
+
+    @media (max-width: 720px) {
+      .col-8, .col-6, .col-4, .col-3, .col-2 { grid-column: span 12; }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: rgba(9, 9, 11, 0.72);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .textarea-control {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .input-control::placeholder, .textarea-control::placeholder { color: #71717a; }
+    .select-control option { background: #18181b; color: #f4f4f5; }
+
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      border-color: #f4f4f5;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* TIMELINE & CARDS */
+    .timeline-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .timeline-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-card.is-done { opacity: 0.65; }
+    .timeline-left { display: flex; align-items: flex-start; gap: 12px; flex: 1; min-width: 240px; }
+    .check-box { width: 20px; height: 20px; min-width: 20px; margin-top: 2px; cursor: pointer; accent-color: #e4e4e7; }
+
+    .time-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f4f4f5;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .cat-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e4e4e7;
+    }
+
+    .timeline-title { margin: 6px 0 0; font-size: 14.5px; font-weight: 700; color: var(--text); }
+    .timeline-card.is-done .timeline-title { text-decoration: line-through; color: var(--text-soft); }
+    .timeline-note { margin: 4px 0 0; font-size: 12px; color: var(--text-soft); white-space: pre-line; }
+    .card-actions { display: flex; align-items: center; gap: 6px; }
+
+    /* HABIT */
+    .habit-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm); }
+    .habit-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .habit-name { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--text); }
+    .habit-meta { margin: 2px 0 0; font-size: 12px; color: var(--text-soft); }
+    .habit-days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    .habit-day-btn {
+      padding: 9px 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--text-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+    .habit-day-btn.is-checked {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      border-color: #34d399;
+      color: #ffffff;
+    }
+
+    /* FINANCE, PROJECT & DAILY NOTE GRIDS */
+    .summary-3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .summary-4-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .budget-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .matrix-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+    @media (max-width: 860px) { .summary-4-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 760px) { .budget-grid, .matrix-grid, .summary-3-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) { .summary-4-grid { grid-template-columns: 1fr; } }
+
+    .stat-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-soft); }
+    .stat-value { margin: 6px 0 2px; font-size: 20px; font-weight: 800; color: var(--text); }
+    .stat-sub { font-size: 12px; color: var(--text-soft); }
+
+    .budget-card, .project-card, .daily-note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .budget-numbers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+    }
+
+    .progress-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(0, 0, 0, 0.55); overflow: hidden; margin-top: 10px; }
+    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+
+    .budget-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-spend { padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.3); }
+    .btn-topup { padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.3); }
+
+    .wisdom-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border-left: 3px solid #e4e4e7;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pill-strip { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .pill-strip::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-soft);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill-btn.active { background: #f4f4f5; color: #09090b; border-color: #ffffff; font-weight: 700; }
+
+    .matrix-quad-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .matrix-count-badge { flex-shrink: 0; margin-left: auto; min-width: 28px; text-align: center; }
+
+    .tx-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .tx-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+    }
+
+    .breakdown-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    .breakdown-row { display: flex; flex-direction: column; gap: 5px; }
+    .breakdown-row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+
+    .month-calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
+    .cal-day-btn {
+      padding: 7px 4px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--text-soft);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .cal-day-btn.is-done { background: linear-gradient(135deg, #059669 0%, #10b981 100%); border-color: #34d399; color: #ffffff; }
+    .cal-day-sub { font-size: 10px; font-weight: 800; }
+
+    .delta-pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .delta-up { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4); }
+    .delta-down { background: rgba(244, 63, 94, 0.2); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.4); }
+    .delta-flat { background: rgba(255, 255, 255, 0.08); color: var(--text-muted); border: 1px solid var(--border); }
+
+    .toast-box {
+      position: fixed;
+      bottom: 84px;
+      right: 16px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #18181b;
+      color: #f4f4f5;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      max-width: calc(100vw - 32px);
+    }
+
+    .toast-dot { width: 8px; height: 8px; border-radius: 50%; background: #f4f4f5; flex-shrink: 0; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="ambient-ornaments" aria-hidden="true">
+    <div class="orb-glow orb-1"></div>
+    <div class="orb-glow orb-2"></div>
+    <svg class="geo-ring" viewBox="0 0 240 240" fill="none">
+      <circle cx="120" cy="120" r="108" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="6 8"/>
+      <circle cx="120" cy="120" r="82" stroke="#71717a" stroke-width="0.8" stroke-dasharray="2 6"/>
+      <polygon points="120,24 203,168 37,168" stroke="#52525b" stroke-width="0.9" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="header-accent-bar"></div>
+      <div class="header-inner">
+        <div class="header-top">
+          <div class="brand-block">
+            <div class="brand-mark" aria-label="Logo LifeSync Pro">
+              <img src="icon.svg" alt="LifeSync Pro" width="38" height="38" style="display:block;border-radius:9px;" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+              <svg style="display:none;" width="28" height="28" viewBox="0 0 120 120">
+                <path d="M 38 42 C 18 42, 14 78, 38 78 C 60 78, 66 42, 86 42" fill="none" stroke="#e4e4e7" stroke-width="9" stroke-linecap="round"/>
+                <path d="M 82 78 C 102 78, 106 42, 82 42 C 60 42, 54 78, 34 78" fill="none" stroke="#a1a1aa" stroke-width="9" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="brand-text-wrap">
+              <div class="brand-title-row">
+                <h1 class="brand-title">LifeSync Pro</h1>
+                <span class="offline-pill">
+                  <span class="offline-dot"></span>
+                  Offline • Local Storage
+                </span>
+              </div>
+              <p id="liveDateText" class="header-date">Memuat tanggal...</p>
+            </div>
+          </div>
+
+          <div class="header-controls">
+            <button type="button" id="btnToggleReminderPanel" class="btn-outline">
+              <span>Pengingat</span>
+            </button>
+            <button type="button" id="btnToggleBackupPanel" class="btn-outline">
+              <span>Backup</span>
+            </button>
+            <button type="button" id="btnResetDefault" class="btn-outline">
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Menu Utama" role="tablist">
+          <button type="button" role="tab" data-nav="jadwal" class="nav-tab is-active" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span>Jadwal Saya</span>
+            <span id="badge-jadwal" class="nav-badge hidden">0</span>
+          </button>
+          <button type="button" role="tab" data-nav="habit" class="nav-tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <span>Habit Tracker</span>
+          </button>
+          <button type="button" role="tab" data-nav="keuangan" class="nav-tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+            <span>Keuangan</span>
+          </button>
+          <button type="button" role="tab" data-nav="project" class="nav-tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            <span>Project</span>
+            <span id="badge-project" class="nav-badge hidden">0</span>
+          </button>
+          <button type="button" role="tab" data-nav="catatan" class="nav-tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            <span>Catatan Harian</span>
+            <span id="badge-catatan" class="nav-badge hidden">0</span>
+          </button>
+          <button type="button" role="tab" data-nav="horizon" class="nav-tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            <span>Target</span>
+          </button>
+          <button type="button" role="tab" data-nav="prioritas" class="nav-tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span>Prioritas</span>
+            <span id="badge-prioritas" class="nav-badge hidden">0</span>
+          </button>
+          <button type="button" role="tab" data-nav="recap" class="nav-tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            <span>Recap</span>
+          </button>
+        </nav>
+
+        <div id="systemBanner" class="system-banner info hidden" role="status">
+          <span id="systemBannerText"></span>
+          <div id="systemBannerActions" class="banner-actions"></div>
+        </div>
+      </div>
+    </header>
+
+    <div id="utilityDock" class="utility-dock">
+      <div id="reminderPanelCard" class="card hidden">
+        <div class="card-header-row">
+          <div>
+            <h2 class="section-title">Pengaturan Notifikasi Pengingat</h2>
+            <p class="section-subtitle">Atur jam pengingat harian dan pesan kustom.</p>
+          </div>
+          <button type="button" id="btnCloseReminderPanel" class="btn-secondary">Tutup</button>
+        </div>
+        <form id="reminderSettingsForm" class="form-grid">
+          <div class="col-3">
+            <label for="reminderEnabledInput" class="field-label">Status</label>
+            <select id="reminderEnabledInput" class="select-control">
+              <option value="true">Aktif</option>
+              <option value="false">Nonaktif</option>
+            </select>
+          </div>
+          <div class="col-3">
+            <label for="reminderTimeInput" class="field-label">Jam (24 Jam)</label>
+            <input id="reminderTimeInput" type="time" required class="input-control" />
+          </div>
+          <div class="col-6">
+            <label for="reminderMessageInput" class="field-label">Pesan Notifikasi</label>
+            <input id="reminderMessageInput" type="text" required class="input-control" placeholder="Saatnya mencatat keuangan dan tugas harianmu" />
+          </div>
+          <div class="col-12" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
+            <button type="button" id="btnRequestNotifPermission" class="btn-secondary">Izinkan Notifikasi</button>
+            <button type="button" id="btnTestReminderNow" class="btn-secondary">Uji Notifikasi</button>
+            <button type="submit" class="btn-primary">Simpan</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="backupPanelCard" class="card hidden">
+        <div class="card-header-row">
+          <div>
+            <h2 class="section-title">Backup &amp; Pulihkan Data (JSON)</h2>
+            <p class="section-subtitle">Simpan cadangan seluruh data offline Anda ke file JSON atau pulihkan kembali.</p>
+          </div>
+          <button type="button" id="btnCloseBackupPanel" class="btn-secondary">Tutup</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+          <button type="button" id="btnExportJson" class="btn-primary">Unduh Backup (.json)</button>
+          <label class="btn-secondary" style="cursor:pointer;">
+            <span>Pulihkan dari File (.json)</span>
+            <input id="inputImportJson" type="file" accept="application/json,.json" style="display:none;" />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <main class="main-content">
+      <!-- 1. JADWAL SAYA -->
+      <section id="section-jadwal" class="section-stack">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                <h2 class="section-title">Jadwal Harian Detail</h2>
+                <span id="jadwalShiftBadge" class="cat-badge">Shift 1</span>
+              </div>
+              <p class="section-subtitle">Kelola blok waktu harian Anda untuk Shift 1 dan Shift 2.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <input id="scheduleSearchInput" type="search" placeholder="Cari jadwal..." class="input-control" style="width:160px;padding:7px 10px;" />
+              <button type="button" id="btnResetTodayScheduleChecks" class="btn-secondary">Reset Centang</button>
+              <button type="button" id="btnOpenAddSchedule" class="btn-primary">+ Tambah</button>
+            </div>
+          </div>
+
+          <div id="daySelectorBar" class="day-compact-grid" role="tablist">
+            <button type="button" data-day="senin" class="day-compact-btn">Sen</button>
+            <button type="button" data-day="selasa" class="day-compact-btn">Sel</button>
+            <button type="button" data-day="rabu" class="day-compact-btn">Rab</button>
+            <button type="button" data-day="kamis" class="day-compact-btn">Kam</button>
+            <button type="button" data-day="jumat" class="day-compact-btn">Jum</button>
+            <button type="button" data-day="sabtu" class="day-compact-btn">Sab</button>
+            <button type="button" data-day="minggu" class="day-compact-btn">Min</button>
+          </div>
+
+          <div class="week-nav-row">
+            <span id="weekRangeLabel" class="week-range-label">Minggu Ini</span>
+            <div class="week-arrow-group">
+              <button type="button" id="btnPrevWeek" class="week-arrow-btn">&larr;</button>
+              <button type="button" id="btnNextWeek" class="week-arrow-btn">&rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <form id="scheduleForm" class="form-panel hidden">
+          <div class="card-header-row">
+            <h3 id="scheduleFormTitle" style="margin:0;font-size:15px;font-weight:700;">Tambah Blok Jadwal</h3>
+            <button type="button" id="btnCancelScheduleForm" class="btn-secondary">Tutup</button>
+          </div>
+          <input type="hidden" id="scheduleEditId" value="" />
+          <div class="form-grid">
+            <div class="col-4">
+              <label for="scheduleTimeInput" class="field-label">Rentang Waktu</label>
+              <input id="scheduleTimeInput" type="text" required placeholder="08:00 - 17:00" class="input-control" />
+            </div>
+            <div class="col-8">
+              <label for="scheduleCategoryInput" class="field-label">Kategori</label>
+              <input id="scheduleCategoryInput" type="text" required placeholder="Kerja / Kuliah / Mengajar / Istirahat" class="input-control" />
+            </div>
+            <div class="col-12">
+              <label for="scheduleTitleInput" class="field-label">Nama Kegiatan</label>
+              <input id="scheduleTitleInput" type="text" required placeholder="Nama kegiatan..." class="input-control" />
+            </div>
+            <div class="col-12">
+              <label for="scheduleNoteInput" class="field-label">Keterangan</label>
+              <input id="scheduleNoteInput" type="text" placeholder="Catatan tambahan..." class="input-control" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Simpan Jadwal</button>
+          </div>
+        </form>
+
+        <div id="scheduleTimelineContainer" class="timeline-list"></div>
+      </section>
+
+      <!-- 2. HABIT TRACKER -->
+      <section id="section-habit" class="section-stack hidden">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="section-title">Habit Tracker Mingguan</h2>
+              <p class="section-subtitle">Bangun konsistensi langkah kecil setiap hari.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <span id="habitWeeklyScoreBadge" class="cat-badge">Skor: 0%</span>
+              <button type="button" id="btnResetHabitWeek" class="btn-secondary">Reset Minggu Ini</button>
+            </div>
+          </div>
+
+          <div class="week-nav-row">
+            <span id="habitWeekRangeLabel" class="week-range-label">Minggu Ini</span>
+            <div class="week-arrow-group">
+              <button type="button" id="btnHabitPrevWeek" class="week-arrow-btn">&larr;</button>
+              <button type="button" id="btnHabitNextWeek" class="week-arrow-btn">&rarr;</button>
+            </div>
+          </div>
+
+          <form id="habitForm" class="form-grid" style="margin-top:14px;">
+            <div class="col-6">
+              <input id="habitNameInput" type="text" required placeholder="Tambah kebiasaan baru..." class="input-control" />
+            </div>
+            <div class="col-4">
+              <input id="habitTargetInput" type="text" placeholder="Target singkat" class="input-control" />
+            </div>
+            <div class="col-2">
+              <button type="submit" class="btn-primary" style="width:100%;">+ Tambah</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="habitListContainer" class="section-stack" style="gap:12px;"></div>
+      </section>
+
+      <!-- 3. MANAJEMEN KEUANGAN -->
+      <section id="section-keuangan" class="section-stack hidden">
+        <div class="summary-3-grid">
+          <div class="card">
+            <span class="stat-label">Total Anggaran Pos</span>
+            <p id="finTotalAllocated" class="stat-value">Rp 0</p>
+          </div>
+          <div class="card">
+            <span class="stat-label">Total Terpakai</span>
+            <p id="finTotalUsed" class="stat-value" style="color:#fda4af;">Rp 0</p>
+            <span id="finUsedPercentText" class="stat-sub">0% terpakai</span>
+          </div>
+          <div class="card">
+            <span class="stat-label">Total Sisa Saldo</span>
+            <p id="finTotalRemaining" class="stat-value" style="color:#34d399;">Rp 0</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="section-title">Pos-Pos Alokasi Keuangan</h2>
+              <p class="section-subtitle">Kelola pos anggaran dan catat pemakaian dengan mudah.</p>
+            </div>
+            <button type="button" id="btnOpenAddBudget" class="btn-primary">+ Tambah Pos</button>
+          </div>
+        </div>
+
+        <form id="budgetForm" class="form-panel hidden">
+          <div class="card-header-row">
+            <h3 id="budgetFormTitle" style="margin:0;font-size:15px;font-weight:700;">Tambah Pos Keuangan</h3>
+            <button type="button" id="btnCancelBudgetForm" class="btn-secondary">Tutup</button>
+          </div>
+          <input type="hidden" id="budgetEditId" value="" />
+          <div class="form-grid">
+            <div class="col-6">
+              <label class="field-label">Nama Pos</label>
+              <input id="budgetNameInput" type="text" required class="input-control" />
+            </div>
+            <div class="col-3">
+              <label class="field-label">Anggaran (Rp)</label>
+              <input id="budgetAllocatedInput" type="number" min="0" required class="input-control" />
+            </div>
+            <div class="col-3">
+              <label class="field-label">Terpakai (Rp)</label>
+              <input id="budgetUsedInput" type="number" min="0" value="0" required class="input-control" />
+            </div>
+            <div class="col-12">
+              <label class="field-label">Keterangan</label>
+              <input id="budgetNoteInput" type="text" class="input-control" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Simpan Pos</button>
+          </div>
+        </form>
+
+        <form id="budgetQuickTxForm" class="form-panel hidden">
+          <div class="card-header-row">
+            <h3 id="quickTxTitle" style="margin:0;font-size:15px;font-weight:700;">Catat Transaksi</h3>
+            <button type="button" id="btnCancelQuickTx" class="btn-secondary">Tutup</button>
+          </div>
+          <input type="hidden" id="quickTxBudgetId" value="" />
+          <input type="hidden" id="quickTxMode" value="spend" />
+          <div class="form-grid">
+            <div class="col-3">
+              <label class="field-label">Tanggal</label>
+              <input id="quickTxDateInput" type="date" required class="input-control" />
+            </div>
+            <div class="col-3">
+              <label class="field-label">Nominal (Rp)</label>
+              <input id="quickTxAmountInput" type="number" min="1" required class="input-control" />
+            </div>
+            <div class="col-4">
+              <label class="field-label">Keterangan</label>
+              <input id="quickTxNoteInput" type="text" class="input-control" />
+            </div>
+            <div class="col-2" style="display:flex;align-items:flex-end;">
+              <button type="submit" id="quickTxSubmitBtn" class="btn-primary" style="width:100%;">Simpan</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="budgetGridContainer" class="budget-grid"></div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h3 style="margin:0;font-size:15px;font-weight:700;">Catatan Transaksi Terbaru</h3>
+            <button type="button" id="btnClearBudgetLogs" class="btn-danger-soft">Bersihkan Riwayat</button>
+          </div>
+          <div id="budgetLogsContainer" class="tx-list"></div>
+        </div>
+      </section>
+
+      <!-- 4. PROJECT -->
+      <section id="section-project" class="section-stack hidden">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="section-title">Daftar Project</h2>
+              <p class="section-subtitle">Catat project yang sedang dikerjakan maupun yang sedang direncanakan lengkap dengan rincian dan tanggal.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <input id="projectSearchInput" type="search" placeholder="Cari project..." class="input-control" style="width:160px;padding:7px 10px;" />
+              <select id="projectStatusFilter" class="select-control" style="width:160px;padding:7px 10px;">
+                <option value="all">Semua Status</option>
+                <option value="planned">Direncanakan</option>
+                <option value="active">Sedang Dikerjakan</option>
+                <option value="completed">Selesai</option>
+              </select>
+              <button type="button" id="btnOpenAddProject" class="btn-primary">+ Tambah Project</button>
+            </div>
+          </div>
+        </div>
+
+        <form id="projectForm" class="form-panel hidden">
+          <div class="card-header-row">
+            <h3 id="projectFormTitle" style="margin:0;font-size:15px;font-weight:700;">Tambah Project Baru</h3>
+            <button type="button" id="btnCancelProjectForm" class="btn-secondary">Tutup</button>
+          </div>
+          <input type="hidden" id="projectEditId" value="" />
+          <div class="form-grid">
+            <div class="col-6">
+              <label for="projectTitleInput" class="field-label">Judul Project</label>
+              <input id="projectTitleInput" type="text" required placeholder="Contoh: Aplikasi Scoring Pencak Silat" class="input-control" />
+            </div>
+            <div class="col-6">
+              <label for="projectStatusInput" class="field-label">Status Project</label>
+              <select id="projectStatusInput" class="select-control">
+                <option value="planned">Direncanakan</option>
+                <option value="active">Sedang Dikerjakan</option>
+                <option value="completed">Selesai</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label for="projectStartInput" class="field-label">Tanggal Mulai</label>
+              <input id="projectStartInput" type="date" class="input-control" />
+            </div>
+            <div class="col-6">
+              <label for="projectEndInput" class="field-label">Tanggal Selesai</label>
+              <input id="projectEndInput" type="date" class="input-control" />
+            </div>
+            <div class="col-12">
+              <label for="projectDetailInput" class="field-label">Rincian / Catatan Project</label>
+              <textarea id="projectDetailInput" class="textarea-control" placeholder="Tulis rincian fitur, target, progres, atau catatan penting project ini..."></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Simpan Project</button>
+          </div>
+        </form>
+
+        <div id="projectGridContainer" class="budget-grid"></div>
+      </section>
+
+      <!-- 5. CATATAN HARIAN -->
+      <section id="section-catatan" class="section-stack hidden">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="section-title">Catatan Harian &amp; Refleksi</h2>
+              <p class="section-subtitle">Dokumentasikan kejadian hari ini beserta hikmah atau evaluasi yang didapat.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <input id="dailyNoteSearchInput" type="search" placeholder="Cari catatan..." class="input-control" style="width:160px;padding:7px 10px;" />
+              <input id="dailyNoteMonthFilter" type="month" class="input-control" style="width:155px;padding:7px 10px;" />
+              <button type="button" id="btnOpenAddDailyNote" class="btn-primary">+ Tambah Catatan</button>
+            </div>
+          </div>
+        </div>
+
+        <form id="dailyNoteForm" class="form-panel hidden">
+          <div class="card-header-row">
+            <h3 id="dailyNoteFormTitle" style="margin:0;font-size:15px;font-weight:700;">Tambah Catatan Harian</h3>
+            <button type="button" id="btnCancelDailyNoteForm" class="btn-secondary">Tutup</button>
+          </div>
+          <input type="hidden" id="dailyNoteEditId" value="" />
+          <div class="form-grid">
+            <div class="col-4">
+              <label for="dailyNoteDateInput" class="field-label">Tanggal</label>
+              <input id="dailyNoteDateInput" type="date" required class="input-control" />
+            </div>
+            <div class="col-8">
+              <label for="dailyNoteTitleInput" class="field-label">Judul Singkat (Opsional)</label>
+              <input id="dailyNoteTitleInput" type="text" placeholder="Contoh: Evaluasi Latihan &amp; Manajemen Waktu" class="input-control" />
+            </div>
+            <div class="col-12">
+              <label for="dailyNoteStoryInput" class="field-label">Apa yang Terjadi Hari Ini</label>
+              <textarea id="dailyNoteStoryInput" required class="textarea-control" placeholder="Ceritakan peristiwa, pencapaian, atau kendala hari ini..."></textarea>
+            </div>
+            <div class="col-12">
+              <label for="dailyNoteWisdomInput" class="field-label">Hikmah / Evaluasi yang Didapat</label>
+              <textarea id="dailyNoteWisdomInput" required class="textarea-control" placeholder="Apa pelajaran berharga atau perbaikan yang akan dilakukan besok?"></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Simpan Catatan</button>
+          </div>
+        </form>
+
+        <div id="dailyNoteListContainer" class="section-stack" style="gap:12px;"></div>
+      </section>
+
+      <!-- 6. TARGET & HORIZON -->
+      <section id="section-horizon" class="section-stack hidden">
+        <div class="card">
+          <div class="card-header-row">
+            <div class="pill-strip" role="tablist">
+              <button type="button" data-horizon="today" class="horizon-sub-btn pill-btn">Today List</button>
+              <button type="button" data-horizon="week" class="horizon-sub-btn pill-btn">Week List</button>
+              <button type="button" data-horizon="month" class="horizon-sub-btn pill-btn">Month List</button>
+              <button type="button" data-horizon="year" class="horizon-sub-btn pill-btn">Year List</button>
+              <button type="button" data-horizon="bucket" class="horizon-sub-btn pill-btn">Bucket List</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <input id="horizonSearchInput" type="search" placeholder="Cari target..." class="input-control" style="width:160px;padding:7px 10px;" />
+              <select id="horizonStatusFilter" class="select-control" style="width:120px;padding:7px 10px;">
+                <option value="all">Semua</option>
+                <option value="active">Aktif</option>
+                <option value="completed">Selesai</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+            <div class="card-header-row">
+              <h2 id="horizonHeading" class="section-title">Today List</h2>
+              <span id="horizonCountPill" class="cat-badge">0 item</span>
+            </div>
+            <p id="horizonSubDesc" class="section-subtitle"></p>
+          </div>
+        </div>
+
+        <form id="horizonAddForm" class="card">
+          <div class="form-grid" style="margin-top:0;">
+            <div class="col-6">
+              <input id="horizonTextInput" type="text" required placeholder="Tulis target..." class="input-control" />
+            </div>
+            <div class="col-4">
+              <input id="horizonNoteInput" type="text" placeholder="Catatan singkat" class="input-control" />
+            </div>
+            <div class="col-2">
+              <button type="submit" class="btn-primary" style="width:100%;">+ Tambah</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="horizonItemsList" class="timeline-list"></div>
+      </section>
+
+      <!-- 7. PRIORITAS TUGAS -->
+      <section id="section-prioritas" class="section-stack hidden">
+        <div class="card">
+          <h2 class="section-title">Prioritas Tugas (Eisenhower Matrix)</h2>
+          <form id="matrixAddForm" class="form-grid" style="margin-top:14px;">
+            <div class="col-6">
+              <input id="matrixTaskInput" type="text" required placeholder="Tulis tugas baru..." class="input-control" />
+            </div>
+            <div class="col-4">
+              <select id="matrixQuadrantSelect" class="select-control">
+                <option value="q1">Q1: Urgent &amp; Important</option>
+                <option value="q2">Q2: Not Urgent &amp; Important</option>
+                <option value="q3">Q3: Urgent &amp; Not Important</option>
+                <option value="q4">Q4: Not Urgent &amp; Not Important</option>
+              </select>
+            </div>
+            <div class="col-2">
+              <button type="submit" class="btn-primary" style="width:100%;">+ Tambah</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="matrix-grid">
+          <div class="card" style="border-color:rgba(251, 113, 133, 0.35);">
+            <div class="matrix-quad-header">
+              <div><span class="cat-badge" style="color:#fda4af;">Q1 • Urgent &amp; Important</span><h3 style="margin:6px 0 0;font-size:15px;">Kerjakan Sekarang</h3></div>
+              <span id="matrixCount-q1" class="cat-badge matrix-count-badge">0</span>
+            </div>
+            <div id="matrixList-q1" class="timeline-list" style="margin-top:12px;"></div>
+          </div>
+          <div class="card">
+            <div class="matrix-quad-header">
+              <div><span class="cat-badge">Q2 • Not Urgent &amp; Important</span><h3 style="margin:6px 0 0;font-size:15px;">Jadwalkan &amp; Fokus</h3></div>
+              <span id="matrixCount-q2" class="cat-badge matrix-count-badge">0</span>
+            </div>
+            <div id="matrixList-q2" class="timeline-list" style="margin-top:12px;"></div>
+          </div>
+          <div class="card">
+            <div class="matrix-quad-header">
+              <div><span class="cat-badge">Q3 • Urgent &amp; Not Important</span><h3 style="margin:6px 0 0;font-size:15px;">Batasi Waktu</h3></div>
+              <span id="matrixCount-q3" class="cat-badge matrix-count-badge">0</span>
+            </div>
+            <div id="matrixList-q3" class="timeline-list" style="margin-top:12px;"></div>
+          </div>
+          <div class="card">
+            <div class="matrix-quad-header">
+              <div><span class="cat-badge">Q4 • Not Urgent &amp; Not Important</span><h3 style="margin:6px 0 0;font-size:15px;">Eliminasi Distraksi</h3></div>
+              <span id="matrixCount-q4" class="cat-badge matrix-count-badge">0</span>
+            </div>
+            <div id="matrixList-q4" class="timeline-list" style="margin-top:12px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. RECAP BULANAN -->
+      <section id="section-recap" class="section-stack hidden">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="section-title">Recap Bulanan</h2>
+              <p class="section-subtitle">Evaluasi keuangan dan konsistensi habit bulanan.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" id="btnCurrentMonth" class="btn-outline">Bulan Ini</button>
+              <button type="button" id="btnDownloadRecapExcel" class="btn-success-solid">Unduh Excel (.xls)</button>
+            </div>
+          </div>
+          <div class="week-nav-row">
+            <span id="recapMonthLabel" class="week-range-label">Bulan Ini</span>
+            <div class="week-arrow-group">
+              <button type="button" id="btnPrevMonth" class="week-arrow-btn">&larr;</button>
+              <button type="button" id="btnNextMonth" class="week-arrow-btn">&rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card section-stack" style="gap:14px;">
+          <div class="summary-4-grid">
+            <div style="padding:14px;border-radius:12px;background:var(--surface-subtle);border:1px solid var(--border);">
+              <span class="stat-label">Terpakai Bulan Ini</span>
+              <p id="recapMonthSpend" class="stat-value" style="color:#fda4af;">Rp 0</p>
+            </div>
+            <div style="padding:14px;border-radius:12px;background:var(--surface-subtle);border:1px solid var(--border);">
+              <span class="stat-label">Penambahan Saldo</span>
+              <p id="recapMonthTopup" class="stat-value" style="color:#34d399;">Rp 0</p>
+            </div>
+            <div style="padding:14px;border-radius:12px;background:var(--surface-subtle);border:1px solid var(--border);">
+              <span class="stat-label">Selisih Arus Kas</span>
+              <p id="recapMonthNet" class="stat-value">Rp 0</p>
+            </div>
+            <div style="padding:14px;border-radius:12px;background:var(--surface-subtle);border:1px solid var(--border);">
+              <span class="stat-label">Sisa Saldo Saat Ini</span>
+              <p id="recapCurrentRemaining" class="stat-value">Rp 0</p>
+            </div>
+          </div>
+          <div>
+            <h4 style="margin:0;font-size:14px;font-weight:700;">Proporsi Pengeluaran Per Pos</h4>
+            <div id="recapCategoryBreakdown" class="breakdown-list"></div>
+          </div>
+          <div>
+            <h4 style="margin:0;font-size:14px;font-weight:700;">Detail Riwayat Transaksi</h4>
+            <div id="recapTxList" class="tx-list"></div>
+          </div>
+        </div>
+
+        <div class="card section-stack" style="gap:14px;">
+          <div class="card-header-row">
+            <h3 style="margin:0;font-size:16px;font-weight:800;">Recap Progres Habit Bulanan</h3>
+            <span id="recapHabitRate" class="cat-badge">0%</span>
+          </div>
+          <div id="recapHabitCardsContainer" class="section-stack" style="gap:12px;"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="floating-shift-nav" role="group" aria-label="Pilih Mode Shift">
+      <button type="button" id="btnHeaderShift1" class="shift-btn">Shift 1</button>
+      <button type="button" id="btnHeaderShift2" class="shift-btn">Shift 2</button>
+    </div>
+  </div>
+
+  <div id="saveToast" class="toast-box hidden" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="saveToastText">Perubahan disimpan offline</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      const STORAGE_KEY = 'lifesync_personal_offline_v5_clean';
+      const DAY_KEYS = ['senin', 'selasa', 'rabu', 'kamis', 'jumat', 'sabtu', 'minggu'];
+      const DAY_LABELS = { senin: 'Senin', selasa: 'Selasa', rabu: 'Rabu', kamis: 'Kamis', jumat: 'Jumat', sabtu: 'Sabtu', minggu: 'Minggu' };
+      const DAY_SHORT = { senin: 'Sen', selasa: 'Sel', rabu: 'Rab', kamis: 'Kam', jumat: 'Jum', sabtu: 'Sab', minggu: 'Min' };
+      const MONTH_NAMES = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+      const HORIZON_INFO = {
+        today: { title: 'Today List', desc: 'Fokus langkah nyata yang perlu diselesaikan hari ini.' },
+        week: { title: 'Week List', desc: 'Target mingguan agar ritme tetap terjaga.' },
+        month: { title: 'Month List', desc: 'Target bulanan keuangan, kuliah, kerja, dan kebiasaan.' },
+        year: { title: 'Year List', desc: 'Target tahunan untuk pertumbuhan jangka panjang.' },
+        bucket: { title: 'Bucket List', desc: 'Daftar impian dan pencapaian hidup.' }
+      };
+
+      function getTodayDayKey() {
+        return ['minggu', 'senin', 'selasa', 'rabu', 'kamis', 'jumat', 'sabtu'][new Date().getDay()] || 'senin';
+      }
+
+      function getLocalDateISO(d = new Date()) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function getWeekMonday(base = new Date(), offset = 0) {
+        const d = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+        const diff = d.getDay() === 0 ? -6 : 1 - d.getDay();
+        d.setDate(d.getDate() + diff + offset * 7);
+        return d;
+      }
+
+      function formatRupiah(num) {
+        const val = Number(num) || 0;
+        return (val < 0 ? '-Rp ' : 'Rp ') + Math.abs(Math.round(val)).toLocaleString('id-ID');
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function formatDateLabel(dateStr) {
+        if (!dateStr) return '-';
+        try {
+          const p = dateStr.slice(0, 10).split('-');
+          if (p.length === 3) {
+            return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+          }
+          return dateStr;
+        } catch (_) { return dateStr; }
+      }
+
+      function createDefaultData() {
+        return {
+          updatedAt: new Date().toISOString(),
+          shiftMode: 'shift1',
+          scheduleCategories: [],
+          reminder: { enabled: false, time: '20:30', message: 'Saatnya mencatat keuangan dan tugas harianmu', lastTriggeredDate: '' },
+          schedules: {
+            shift1: { senin: [], selasa: [], rabu: [], kamis: [], jumat: [], sabtu: [], minggu: [] },
+            shift2: { senin: [], selasa: [], rabu: [], kamis: [], jumat: [], sabtu: [], minggu: [] }
+          },
+          habits: [],
+          budgets: [],
+          budgetLogs: [],
+          projects: [],
+          dailyNotes: [],
+          horizons: { today: [], week: [], month: [], year: [], bucket: [] },
+          matrix: { q1: [], q2: [], q3: [], q4: [] }
+        };
+      }
+
+      const now = new Date();
+      let state = {
+        activeNav: 'jadwal',
+        selectedDay: getTodayDayKey(),
+        weekOffset: 0,
+        habitWeekOffset: 0,
+        scheduleSearch: '',
+        projectSearch: '',
+        projectStatusFilter: 'all',
+        dailyNoteSearch: '',
+        dailyNoteMonthFilter: '',
+        activeHorizon: 'today',
+        horizonSearch: '',
+        horizonStatus: 'all',
+        recapYear: now.getFullYear(),
+        recapMonth: now.getMonth(),
+        showReminderPanel: false,
+        showBackupPanel: false,
+        data: null
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('saveToast');
+        document.getElementById('saveToastText').textContent = msg;
+        toast.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+      }
+
+      function showBanner(msg, type = 'info', actions = []) {
+        const banner = document.getElementById('systemBanner');
+        banner.className = `system-banner ${type}`;
+        document.getElementById('systemBannerText').textContent = msg;
+        const actBox = document.getElementById('systemBannerActions');
+        actBox.innerHTML = '';
+        actions.forEach((a) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = a.className || 'btn-secondary';
+          b.textContent = a.label;
+          b.addEventListener('click', a.onClick);
+          actBox.appendChild(b);
+        });
+        banner.classList.remove('hidden');
+      }
+
+      function hideBanner() { document.getElementById('systemBanner').classList.add('hidden'); }
+
+      function saveState(msg) {
+        try {
+          state.data.updatedAt = new Date().toISOString();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+          if (msg) showToast(msg);
+          updateNavBadges();
+        } catch (_) {
+          showBanner('Gagal menyimpan ke penyimpanan lokal.', 'error');
+        }
+      }
+
+      function loadState() {
+        const def = createDefaultData();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) { state.data = def; return; }
+          const parsed = JSON.parse(raw);
+          state.data = {
+            ...def,
+            ...parsed,
+            reminder: { ...def.reminder, ...(parsed.reminder || {}) },
+            schedules: parsed.schedules && parsed.schedules.shift1 && parsed.schedules.shift2 ? parsed.schedules : def.schedules,
+            habits: Array.isArray(parsed.habits) ? parsed.habits.map((h) => ({ ...h, history: h.history || {} })) : [],
+            budgets: Array.isArray(parsed.budgets) ? parsed.budgets : [],
+            budgetLogs: Array.isArray(parsed.budgetLogs) ? parsed.budgetLogs : [],
+            projects: Array.isArray(parsed.projects) ? parsed.projects : [],
+            dailyNotes: Array.isArray(parsed.dailyNotes) ? parsed.dailyNotes : [],
+            horizons: parsed.horizons && parsed.horizons.today ? parsed.horizons : def.horizons,
+            matrix: parsed.matrix && parsed.matrix.q1 ? parsed.matrix : def.matrix
+          };
+        } catch (_) { state.data = def; }
+      }
+
+      function updateNavBadges() {
+        const mode = state.data.shiftMode;
+        const todayList = (state.data.schedules[mode] && state.data.schedules[mode][getTodayDayKey()]) || [];
+        const remJadwal = todayList.filter((x) => !x.done).length;
+        const bj = document.getElementById('badge-jadwal');
+        bj.textContent = String(remJadwal);
+        bj.classList.toggle('hidden', remJadwal === 0);
+
+        const activeProj = (state.data.projects || []).filter((p) => p.status !== 'completed').length;
+        const bp = document.getElementById('badge-project');
+        bp.textContent = String(activeProj);
+        bp.classList.toggle('hidden', activeProj === 0);
+
+        const noteCount = (state.data.dailyNotes || []).length;
+        const bn = document.getElementById('badge-catatan');
+        bn.textContent = String(noteCount);
+        bn.classList.toggle('hidden', noteCount === 0);
+
+        const mxCount = ['q1', 'q2', 'q3', 'q4'].reduce((acc, k) => acc + (state.data.matrix[k] || []).filter((t) => !t.completed).length, 0);
+        const bm = document.getElementById('badge-prioritas');
+        bm.textContent = String(mxCount);
+        bm.classList.toggle('hidden', mxCount === 0);
+      }
+
+      function renderHeader() {
+        const isS1 = state.data.shiftMode === 'shift1';
+        document.getElementById('btnHeaderShift1').className = isS1 ? 'shift-btn active-s1' : 'shift-btn';
+        document.getElementById('btnHeaderShift2').className = !isS1 ? 'shift-btn active-s2' : 'shift-btn';
+        document.getElementById('btnToggleReminderPanel').className = state.showReminderPanel ? 'btn-outline is-open' : 'btn-outline';
+        document.getElementById('btnToggleBackupPanel').className = state.showBackupPanel ? 'btn-outline is-open' : 'btn-outline';
+        document.getElementById('reminderPanelCard').classList.toggle('hidden', !state.showReminderPanel);
+        document.getElementById('backupPanelCard').classList.toggle('hidden', !state.showBackupPanel);
+
+        document.querySelectorAll('.nav-tab').forEach((tab) => {
+          const active = tab.dataset.nav === state.activeNav;
+          tab.className = active ? 'nav-tab is-active' : 'nav-tab';
+          tab.setAttribute('aria-selected', String(active));
+          if (active) tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+
+        ['jadwal', 'habit', 'keuangan', 'project', 'catatan', 'horizon', 'prioritas', 'recap'].forEach((sec) => {
+          document.getElementById(`section-${sec}`).classList.toggle('hidden', sec !== state.activeNav);
+        });
+        updateNavBadges();
+      }
+
+      function renderJadwal() {
+        const mode = state.data.shiftMode;
+        document.getElementById('jadwalShiftBadge').textContent = mode === 'shift1' ? 'Shift 1' : 'Shift 2';
+        const mon = getWeekMonday(new Date(), state.weekOffset);
+        const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+        document.getElementById('weekRangeLabel').textContent = `${state.weekOffset === 0 ? 'Minggu Ini' : `Minggu (${state.weekOffset > 0 ? '+' : ''}${state.weekOffset})`} • ${mon.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })} – ${sun.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+
+        document.querySelectorAll('.day-compact-btn').forEach((btn) => {
+          const d = btn.dataset.day;
+          const items = (state.data.schedules[mode] && state.data.schedules[mode][d]) || [];
+          const done = items.filter((x) => x.done).length;
+          const allDone = items.length > 0 && done === items.length;
+          btn.className = `day-compact-btn${allDone ? ' is-all-done' : ''}${d === state.selectedDay ? ' is-selected' : ''}`;
+          btn.innerHTML = `<span class="day-compact-name">${DAY_SHORT[d]}</span><span class="day-compact-count">${allDone ? '✓ ' : ''}${done}/${items.length}</span>`;
+        });
+
+        const q = state.scheduleSearch.trim().toLowerCase();
+        const list = ((state.data.schedules[mode] && state.data.schedules[mode][state.selectedDay]) || []).filter((item) => {
+          if (!q) return true;
+          return (item.title || '').toLowerCase().includes(q) || (item.category || '').toLowerCase().includes(q) || (item.note || '').toLowerCase().includes(q);
+        });
+        const container = document.getElementById('scheduleTimelineContainer');
+        container.innerHTML = '';
+        if (list.length === 0) {
+          container.innerHTML = '<div class="card" style="text-align:center;color:var(--text-soft);">Belum ada blok jadwal untuk hari ini.</div>';
+          return;
+        }
+        list.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = `timeline-card${item.done ? ' is-done' : ''}`;
+          card.style.borderLeftColor = item.done ? '#10b981' : '#e4e4e7';
+          card.innerHTML = `
+            <div class="timeline-left">
+              <input type="checkbox" class="check-box" ${item.done ? 'checked' : ''} />
+              <div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                  <span class="time-badge">${escapeHtml(item.time)}</span>
+                  <span class="cat-badge">${escapeHtml(item.category || 'Umum')}</span>
+                </div>
+                <h3 class="timeline-title">${escapeHtml(item.title)}</h3>
+                ${item.note ? `<p class="timeline-note">${escapeHtml(item.note)}</p>` : ''}
+              </div>
+            </div>
+            <div class="card-actions">
+              <button type="button" data-act="edit" class="btn-secondary">Edit</button>
+              <button type="button" data-act="del" class="btn-danger-soft">Hapus</button>
+            </div>
+          `;
+          card.querySelector('.check-box').addEventListener('change', (e) => {
+            item.done = e.target.checked;
+            saveState('Status jadwal diperbarui');
+            renderJadwal();
+          });
+          card.querySelector('[data-act="edit"]').addEventListener('click', () => {
+            document.getElementById('scheduleFormTitle').textContent = 'Edit Blok Jadwal';
+            document.getElementById('scheduleEditId').value = item.id;
+            document.getElementById('scheduleTimeInput').value = item.time;
+            document.getElementById('scheduleCategoryInput').value = item.category || '';
+            document.getElementById('scheduleTitleInput').value = item.title;
+            document.getElementById('scheduleNoteInput').value = item.note || '';
+            document.getElementById('scheduleForm').classList.remove('hidden');
+          });
+          card.querySelector('[data-act="del"]').addEventListener('click', () => {
+            state.data.schedules[mode][state.selectedDay] = state.data.schedules[mode][state.selectedDay].filter((x) => x.id !== item.id);
+            saveState('Jadwal dihapus');
+            renderJadwal();
+          });
+          container.appendChild(card);
+        });
+      }
+
+      function renderHabits() {
+        const habits = state.data.habits || [];
+        const mon = getWeekMonday(new Date(), state.habitWeekOffset);
+        const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+        document.getElementById('habitWeekRangeLabel').textContent = `${state.habitWeekOffset === 0 ? 'Minggu Ini' : `Minggu (${state.habitWeekOffset > 0 ? '+' : ''}${state.habitWeekOffset})`} • ${mon.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })} – ${sun.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+        const dates = Array.from({ length: 7 }, (_, i) => {
+          const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+          return { iso: getLocalDateISO(d), num: d.getDate() };
+        });
+        let total = 0;
+        habits.forEach((h) => dates.forEach((dt) => { if (h.history && h.history[dt.iso]) total++; }));
+        const max = habits.length * 7;
+        document.getElementById('habitWeeklyScoreBadge').textContent = `Skor: ${max > 0 ? Math.round((total / max) * 100) : 0}% (${total}/${max})`;
+
+        const box = document.getElementById('habitListContainer');
+        box.innerHTML = '';
+        if (habits.length === 0) {
+          box.innerHTML = '<div class="card" style="text-align:center;color:var(--text-soft);">Belum ada kebiasaan.</div>';
+          return;
+        }
+        const days = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+        habits.forEach((h) => {
+          if (!h.history) h.history = {};
+          const c = document.createElement('div');
+          c.className = 'habit-card';
+          const grid = dates.map((dt, i) => `
+            <button type="button" data-iso="${dt.iso}" class="habit-day-btn${h.history[dt.iso] ? ' is-checked' : ''}">
+              <span style="font-size:10.5px;font-weight:700;">${days[i]} ${dt.num}</span>
+              <span style="font-size:13px;font-weight:800;">${h.history[dt.iso] ? '✓' : '○'}</span>
+            </button>
+          `).join('');
+          c.innerHTML = `
+            <div class="habit-top">
+              <div><h3 class="habit-name">${escapeHtml(h.name)}</h3><p class="habit-meta">${escapeHtml(h.target || 'Konsistensi harian')}</p></div>
+              <button type="button" data-del="1" class="btn-danger-soft">Hapus</button>
+            </div>
+            <div class="habit-days-grid">${grid}</div>
+          `;
+          c.querySelectorAll('.habit-day-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const iso = btn.dataset.iso;
+              h.history[iso] = !h.history[iso];
+              saveState('Habit diperbarui');
+              renderHabits();
+            });
+          });
+          c.querySelector('[data-del]').addEventListener('click', () => {
+            state.data.habits = state.data.habits.filter((x) => x.id !== h.id);
+            saveState('Habit dihapus');
+            renderHabits();
+          });
+          box.appendChild(c);
+        });
+      }
+
+      function renderKeuangan() {
+        const budgets = state.data.budgets || [];
+        let alloc = 0, used = 0;
+        budgets.forEach((b) => { alloc += Number(b.allocated) || 0; used += Number(b.used) || 0; });
+        const rem = alloc - used;
+        document.getElementById('finTotalAllocated').textContent = formatRupiah(alloc);
+        document.getElementById('finTotalUsed').textContent = formatRupiah(used);
+        document.getElementById('finUsedPercentText').textContent = `${alloc > 0 ? Math.round((used / alloc) * 100) : 0}% terpakai`;
+        const remEl = document.getElementById('finTotalRemaining');
+        remEl.textContent = formatRupiah(rem);
+        remEl.style.color = rem < 0 ? '#fda4af' : '#34d399';
+
+        const grid = document.getElementById('budgetGridContainer');
+        grid.innerHTML = '';
+        if (budgets.length === 0) {
+          grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-soft);">Belum ada pos keuangan.</div>';
+        } else {
+          budgets.forEach((b) => {
+            const a = Number(b.allocated) || 0, u = Number(b.used) || 0, r = a - u;
+            const pct = a > 0 ? Math.min(100, Math.round((u / a) * 100)) : 0;
+            const card = document.createElement('div');
+            card.className = 'budget-card';
+            card.innerHTML = `
+              <div>
+                <div class="card-header-row">
+                  <div><h3 style="margin:0;font-size:15px;">${escapeHtml(b.name)}</h3><p class="habit-meta">${escapeHtml(b.note || '')}</p></div>
+                  <span class="cat-badge" style="color:${r < 0 ? '#fda4af' : '#6ee7b7'};">Sisa: ${formatRupiah(r)}</span>
+                </div>
+                <div class="budget-numbers">
+                  <div><span class="habit-meta">Anggaran</span><div style="font-weight:700;">${formatRupiah(a)}</div></div>
+                  <div><span class="habit-meta">Terpakai (${pct}%)</span><div style="font-weight:700;color:#fda4af;">${formatRupiah(u)}</div></div>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${r < 0 || pct >= 90 ? '#fb7185' : '#e4e4e7'};"></div></div>
+              </div>
+              <div class="budget-footer-actions">
+                <button type="button" data-a="spend" class="btn-spend">- Pakai</button>
+                <button type="button" data-a="topup" class="btn-topup">+ Tambah</button>
+                <button type="button" data-a="edit" class="btn-secondary">Edit</button>
+                <button type="button" data-a="del" class="btn-danger-soft" style="margin-left:auto;">Hapus</button>
+              </div>
+            `;
+            card.querySelector('[data-a="spend"]').addEventListener('click', () => openQuickTx(b, 'spend'));
+            card.querySelector('[data-a="topup"]').addEventListener('click', () => openQuickTx(b, 'topup'));
+            card.querySelector('[data-a="edit"]').addEventListener('click', () => {
+              document.getElementById('budgetFormTitle').textContent = `Edit Pos: ${b.name}`;
+              document.getElementById('budgetEditId').value = b.id;
+              document.getElementById('budgetNameInput').value = b.name;
+              document.getElementById('budgetAllocatedInput').value = b.allocated;
+              document.getElementById('budgetUsedInput').value = b.used;
+              document.getElementById('budgetNoteInput').value = b.note || '';
+              document.getElementById('budgetForm').classList.remove('hidden');
+            });
+            card.querySelector('[data-a="del"]').addEventListener('click', () => {
+              state.data.budgets = state.data.budgets.filter((x) => x.id !== b.id);
+              saveState('Pos keuangan dihapus');
+              renderKeuangan();
+            });
+            grid.appendChild(card);
+          });
+        }
+
+        const logsBox = document.getElementById('budgetLogsContainer');
+        logsBox.innerHTML = '';
+        const logs = state.data.budgetLogs || [];
+        if (logs.length === 0) {
+          logsBox.innerHTML = '<p class="habit-meta">Belum ada riwayat transaksi.</p>';
+        } else {
+          logs.slice(0, 12).forEach((l) => {
+            const isSpend = l.type === 'spend';
+            const row = document.createElement('div');
+            row.className = 'tx-item';
+            row.innerHTML = `
+              <div>
+                <div style="font-weight:700;font-size:13px;">${escapeHtml(l.budgetName)} — ${escapeHtml(l.note || (isSpend ? 'Pemakaian' : 'Top up'))}</div>
+                <div class="habit-meta">${formatDateLabel(l.date)}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <strong style="color:${isSpend ? '#fda4af' : '#34d399'};">${isSpend ? '-' : '+'}${formatRupiah(l.amount)}</strong>
+                <button type="button" class="btn-danger-soft" style="padding:4px 8px;font-size:11px;">Hapus</button>
+              </div>
+            `;
+            row.querySelector('button').addEventListener('click', () => {
+              const b = state.data.budgets.find((x) => x.id === l.budgetId);
+              if (b) {
+                if (isSpend) b.used = Math.max(0, (Number(b.used) || 0) - (Number(l.amount) || 0));
+                else b.allocated = Math.max(0, (Number(b.allocated) || 0) - (Number(l.amount) || 0));
+              }
+              state.data.budgetLogs = state.data.budgetLogs.filter((x) => x.id !== l.id);
+              saveState('Transaksi dihapus & saldo disesuaikan');
+              renderKeuangan();
+            });
+            logsBox.appendChild(row);
+          });
+        }
+      }
+
+      function openQuickTx(budget, mode) {
+        document.getElementById('quickTxBudgetId').value = budget.id;
+        document.getElementById('quickTxMode').value = mode;
+        document.getElementById('quickTxDateInput').value = getLocalDateISO();
+        document.getElementById('quickTxAmountInput').value = '';
+        document.getElementById('quickTxNoteInput').value = '';
+        document.getElementById('quickTxTitle').textContent = mode === 'spend' ? `Catat Pemakaian: ${budget.name}` : `Tambah Saldo: ${budget.name}`;
+        document.getElementById('budgetQuickTxForm').classList.remove('hidden');
+      }
+
+      function renderProjects() {
+        const q = state.projectSearch.trim().toLowerCase();
+        const st = state.projectStatusFilter;
+        const list = (state.data.projects || []).filter((p) => {
+          if (st !== 'all' && p.status !== st) return false;
+          if (!q) return true;
+          return (p.title || '').toLowerCase().includes(q) || (p.detail || '').toLowerCase().includes(q);
+        });
+        const grid = document.getElementById('projectGridContainer');
+        grid.innerHTML = '';
+        if (list.length === 0) {
+          grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-soft);">Belum ada project. Klik "+ Tambah Project" untuk mencatat project baru.</div>';
+          return;
+        }
+        const statusMap = {
+          planned: { label: 'Direncanakan', color: '#e4e4e7', bg: 'rgba(255,255,255,0.08)' },
+          active: { label: 'Sedang Dikerjakan', color: '#fcd34d', bg: 'rgba(245,158,11,0.16)' },
+          completed: { label: 'Selesai', color: '#6ee7b7', bg: 'rgba(16,185,129,0.16)' }
+        };
+        list.forEach((p) => {
+          const sInfo = statusMap[p.status] || statusMap.planned;
+          const card = document.createElement('div');
+          card.className = 'project-card';
+          card.innerHTML = `
+            <div>
+              <div class="card-header-row" style="align-items:center;">
+                <h3 style="margin:0;font-size:15.5px;font-weight:800;">${escapeHtml(p.title)}</h3>
+                <span class="cat-badge" style="color:${sInfo.color};background:${sInfo.bg};">${sInfo.label}</span>
+              </div>
+              <p class="timeline-note" style="margin-top:10px;font-size:13px;color:var(--text-muted);">${escapeHtml(p.detail || 'Tidak ada rincian tambahan.')}</p>
+            </div>
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--text-soft);margin-bottom:10px;">
+                <span>Mulai: <strong style="color:var(--text);">${formatDateLabel(p.startDate)}</strong></span>
+                <span>Selesai: <strong style="color:var(--text);">${formatDateLabel(p.endDate)}</strong></span>
+              </div>
+              <div class="budget-footer-actions">
+                <button type="button" data-act="edit" class="btn-secondary">Edit Project</button>
+                <button type="button" data-act="del" class="btn-danger-soft" style="margin-left:auto;">Hapus</button>
+              </div>
+            </div>
+          `;
+          card.querySelector('[data-act="edit"]').addEventListener('click', () => {
+            document.getElementById('projectFormTitle').textContent = 'Edit Project';
+            document.getElementById('projectEditId').value = p.id;
+            document.getElementById('projectTitleInput').value = p.title;
+            document.getElementById('projectStatusInput').value = p.status || 'planned';
+            document.getElementById('projectStartInput').value = p.startDate || '';
+            document.getElementById('projectEndInput').value = p.endDate || '';
+            document.getElementById('projectDetailInput').value = p.detail || '';
+            document.getElementById('projectForm').classList.remove('hidden');
+          });
+          card.querySelector('[data-act="del"]').addEventListener('click', () => {
+            state.data.projects = state.data.projects.filter((x) => x.id !== p.id);
+            saveState('Project dihapus');
+            renderProjects();
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      function renderDailyNotes() {
+        const q = state.dailyNoteSearch.trim().toLowerCase();
+        const mf = state.dailyNoteMonthFilter;
+        const list = (state.data.dailyNotes || []).filter((n) => {
+          if (mf && (n.date || '').slice(0, 7) !== mf) return false;
+          if (!q) return true;
+          return (n.title || '').toLowerCase().includes(q) || (n.story || '').toLowerCase().includes(q) || (n.wisdom || '').toLowerCase().includes(q);
+        }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+        const box = document.getElementById('dailyNoteListContainer');
+        box.innerHTML = '';
+        if (list.length === 0) {
+          box.innerHTML = '<div class="card" style="text-align:center;color:var(--text-soft);">Belum ada catatan harian. Klik "+ Tambah Catatan" untuk mulai menulis refleksi hari ini.</div>';
+          return;
+        }
+        list.forEach((n) => {
+          const card = document.createElement('div');
+          card.className = 'daily-note-card';
+          card.innerHTML = `
+            <div class="card-header-row" style="align-items:center;">
+              <div>
+                <span class="time-badge">${formatDateLabel(n.date)}</span>
+                <h3 style="margin:6px 0 0;font-size:15.5px;font-weight:800;">${escapeHtml(n.title || 'Catatan Harian')}</h3>
+              </div>
+              <div class="card-actions">
+                <button type="button" data-act="edit" class="btn-secondary">Edit</button>
+                <button type="button" data-act="del" class="btn-danger-soft">Hapus</button>
+              </div>
+            </div>
+            <div>
+              <div class="stat-label" style="margin-bottom:4px;">Apa yang Terjadi Hari Ini</div>
+              <p class="timeline-note" style="font-size:13px;color:var(--text-muted);">${escapeHtml(n.story)}</p>
+            </div>
+            <div class="wisdom-box">
+              <div class="stat-label" style="color:#f4f4f5;margin-bottom:4px;">Hikmah / Evaluasi</div>
+              <p class="timeline-note" style="font-size:13px;color:var(--text);">${escapeHtml(n.wisdom)}</p>
+            </div>
+          `;
+          card.querySelector('[data-act="edit"]').addEventListener('click', () => {
+            document.getElementById('dailyNoteFormTitle').textContent = 'Edit Catatan Harian';
+            document.getElementById('dailyNoteEditId').value = n.id;
+            document.getElementById('dailyNoteDateInput').value = n.date || getLocalDateISO();
+            document.getElementById('dailyNoteTitleInput').value = n.title || '';
+            document.getElementById('dailyNoteStoryInput').value = n.story || '';
+            document.getElementById('dailyNoteWisdomInput').value = n.wisdom || '';
+            document.getElementById('dailyNoteForm').classList.remove('hidden');
+          });
+          card.querySelector('[data-act="del"]').addEventListener('click', () => {
+            state.data.dailyNotes = state.data.dailyNotes.filter((x) => x.id !== n.id);
+            saveState('Catatan harian dihapus');
+            renderDailyNotes();
+          });
+          box.appendChild(card);
+        });
+      }
+
+      function renderHorizon() {
+        const key = state.activeHorizon;
+        document.querySelectorAll('.horizon-sub-btn').forEach((b) => b.className = b.dataset.horizon === key ? 'horizon-sub-btn pill-btn active' : 'horizon-sub-btn pill-btn');
+        document.getElementById('horizonHeading').textContent = HORIZON_INFO[key].title;
+        document.getElementById('horizonSubDesc').textContent = HORIZON_INFO[key].desc;
+        const raw = state.data.horizons[key] || [];
+        const q = state.horizonSearch.trim().toLowerCase();
+        const filtered = raw.filter((item) => {
+          if (state.horizonStatus === 'active' && item.completed) return false;
+          if (state.horizonStatus === 'completed' && !item.completed) return false;
+          if (!q) return true;
+          return (item.text || '').toLowerCase().includes(q) || (item.note || '').toLowerCase().includes(q);
+        });
+        document.getElementById('horizonCountPill').textContent = `${filtered.length} item`;
+        const box = document.getElementById('horizonItemsList');
+        box.innerHTML = '';
+        if (filtered.length === 0) {
+          box.innerHTML = '<div class="card" style="text-align:center;color:var(--text-soft);">Belum ada target.</div>';
+          return;
+        }
+        filtered.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = `timeline-card${item.completed ? ' is-done' : ''}`;
+          row.style.borderLeftColor = item.completed ? '#10b981' : '#e4e4e7';
+          row.innerHTML = `
+            <div class="timeline-left">
+              <input type="checkbox" class="check-box" ${item.completed ? 'checked' : ''} />
+              <div><p class="timeline-title" style="margin-top:0;">${escapeHtml(item.text)}</p>${item.note ? `<p class="timeline-note">${escapeHtml(item.note)}</p>` : ''}</div>
+            </div>
+            <button type="button" class="btn-danger-soft">Hapus</button>
+          `;
+          row.querySelector('.check-box').addEventListener('change', (e) => {
+            item.completed = e.target.checked;
+            saveState('Status target diperbarui');
+            renderHorizon();
+          });
+          row.querySelector('button').addEventListener('click', () => {
+            state.data.horizons[key] = state.data.horizons[key].filter((x) => x.id !== item.id);
+            saveState('Target dihapus');
+            renderHorizon();
+          });
+          box.appendChild(row);
+        });
+      }
+
+      function renderPrioritas() {
+        ['q1', 'q2', 'q3', 'q4'].forEach((k) => {
+          const list = state.data.matrix[k] || [];
+          document.getElementById(`matrixCount-${k}`).textContent = String(list.length);
+          const box = document.getElementById(`matrixList-${k}`);
+          box.innerHTML = '';
+          if (list.length === 0) {
+            box.innerHTML = '<div style="padding:12px;border:1px dashed var(--border);border-radius:10px;text-align:center;font-size:12px;color:var(--text-soft);">Kosong</div>';
+            return;
+          }
+          list.forEach((t) => {
+            const row = document.createElement('div');
+            row.className = `timeline-card${t.completed ? ' is-done' : ''}`;
+            row.style.borderLeftColor = k === 'q1' ? '#fb7185' : '#e4e4e7';
+            row.style.padding = '10px 12px';
+            row.innerHTML = `
+              <div class="timeline-left">
+                <input type="checkbox" class="check-box" ${t.completed ? 'checked' : ''} />
+                <p class="timeline-title" style="margin-top:0;font-size:13px;">${escapeHtml(t.text)}</p>
+              </div>
+              <button type="button" class="btn-danger-soft">Hapus</button>
+            `;
+            row.querySelector('.check-box').addEventListener('change', (e) => {
+              t.completed = e.target.checked;
+              saveState('Tugas diperbarui');
+              renderPrioritas();
+            });
+            row.querySelector('button').addEventListener('click', () => {
+              state.data.matrix[k] = state.data.matrix[k].filter((x) => x.id !== t.id);
+              saveState('Tugas dihapus');
+              renderPrioritas();
+            });
+            box.appendChild(row);
+          });
+        });
+      }
+
+      function renderRecap() {
+        const y = state.recapYear, m = state.recapMonth;
+        const mKey = `${y}-${String(m + 1).padStart(2, '0')}`;
+        document.getElementById('recapMonthLabel').textContent = `${MONTH_NAMES[m]} ${y}`;
+        const logs = (state.data.budgetLogs || []).filter((l) => (l.date || '').slice(0, 7) === mKey);
+        let spend = 0, topup = 0;
+        const byPos = {};
+        logs.forEach((l) => {
+          const a = Number(l.amount) || 0;
+          if (l.type === 'spend') { spend += a; byPos[l.budgetName] = (byPos[l.budgetName] || 0) + a; }
+          else topup += a;
+        });
+        let curRem = 0;
+        (state.data.budgets || []).forEach((b) => curRem += (Number(b.allocated) || 0) - (Number(b.used) || 0));
+        document.getElementById('recapMonthSpend').textContent = formatRupiah(spend);
+        document.getElementById('recapMonthTopup').textContent = formatRupiah(topup);
+        const netEl = document.getElementById('recapMonthNet');
+        netEl.textContent = formatRupiah(topup - spend);
+        netEl.style.color = (topup - spend) < 0 ? '#fda4af' : '#34d399';
+        document.getElementById('recapCurrentRemaining').textContent = formatRupiah(curRem);
+
+        const bd = document.getElementById('recapCategoryBreakdown');
+        bd.innerHTML = '';
+        Object.entries(byPos).forEach(([name, amt]) => {
+          const pct = spend > 0 ? Math.round((amt / spend) * 100) : 0;
+          const div = document.createElement('div');
+          div.className = 'breakdown-row';
+          div.innerHTML = `<div class="breakdown-row-top"><strong>${escapeHtml(name)}</strong><span>${formatRupiah(amt)} (${pct}%)</span></div><div class="progress-track" style="margin-top:0;"><div class="progress-fill" style="width:${pct}%;background:#e4e4e7;"></div></div>`;
+          bd.appendChild(div);
+        });
+        if (!bd.innerHTML) bd.innerHTML = '<p class="habit-meta">Belum ada pengeluaran pada bulan ini.</p>';
+
+        const txEl = document.getElementById('recapTxList');
+        txEl.innerHTML = '';
+        logs.forEach((l) => {
+          const isS = l.type === 'spend';
+          const row = document.createElement('div');
+          row.className = 'tx-item';
+          row.innerHTML = `<div><strong>${escapeHtml(l.budgetName)}</strong> — ${escapeHtml(l.note || '')}<div class="habit-meta">${formatDateLabel(l.date)}</div></div><strong style="color:${isS ? '#fda4af' : '#34d399'};">${isS ? '-' : '+'}${formatRupiah(l.amount)}</strong>`;
+          txEl.appendChild(row);
+        });
+        if (!txEl.innerHTML) txEl.innerHTML = '<p class="habit-meta">Belum ada transaksi.</p>';
+
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const habits = state.data.habits || [];
+        let tot = 0;
+        const hBox = document.getElementById('recapHabitCardsContainer');
+        hBox.innerHTML = '';
+        habits.forEach((h) => {
+          let cnt = 0;
+          let btns = '';
+          for (let d = 1; d <= daysInMonth; d++) {
+            const iso = `${mKey}-${String(d).padStart(2, '0')}`;
+            const done = Boolean(h.history && h.history[iso]);
+            if (done) { cnt++; tot++; }
+            btns += `<button type="button" data-iso="${iso}" class="cal-day-btn${done ? ' is-done' : ''}"><span>${d}</span><span class="cal-day-sub">${done ? '✓' : '·'}</span></button>`;
+          }
+          const c = document.createElement('div');
+          c.className = 'habit-card';
+          c.innerHTML = `<div class="card-header-row"><h4 style="margin:0;">${escapeHtml(h.name)}</h4><span class="cat-badge">${Math.round((cnt / daysInMonth) * 100)}%</span></div><div class="month-calendar-grid">${btns}</div>`;
+          c.querySelectorAll('.cal-day-btn').forEach((b) => {
+            b.addEventListener('click', () => {
+              if (!h.history) h.history = {};
+              h.history[b.dataset.iso] = !h.history[b.dataset.iso];
+              saveState('Progres habit diperbarui');
+              renderRecap();
+            });
+          });
+          hBox.appendChild(c);
+        });
+        const maxH = habits.length * daysInMonth;
+        document.getElementById('recapHabitRate').textContent = `${maxH > 0 ? Math.round((tot / maxH) * 100) : 0}%`;
+      }
+
+      function renderAll() {
+        renderHeader();
+        if (state.activeNav === 'jadwal') renderJadwal();
+        else if (state.activeNav === 'habit') renderHabits();
+        else if (state.activeNav === 'keuangan') renderKeuangan();
+        else if (state.activeNav === 'project') renderProjects();
+        else if (state.activeNav === 'catatan') renderDailyNotes();
+        else if (state.activeNav === 'horizon') renderHorizon();
+        else if (state.activeNav === 'prioritas') renderPrioritas();
+        else if (state.activeNav === 'recap') renderRecap();
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('.nav-tab').forEach((tab) => {
+          tab.addEventListener('click', () => { state.activeNav = tab.dataset.nav; renderAll(); });
+        });
+        document.getElementById('btnHeaderShift1').addEventListener('click', () => { state.data.shiftMode = 'shift1'; saveState('Mode Shift 1'); renderAll(); });
+        document.getElementById('btnHeaderShift2').addEventListener('click', () => { state.data.shiftMode = 'shift2'; saveState('Mode Shift 2'); renderAll(); });
+
+        document.getElementById('btnToggleReminderPanel').addEventListener('click', () => { state.showReminderPanel = !state.showReminderPanel; state.showBackupPanel = false; renderHeader(); });
+        document.getElementById('btnCloseReminderPanel').addEventListener('click', () => { state.showReminderPanel = false; renderHeader(); });
+        document.getElementById('btnToggleBackupPanel').addEventListener('click', () => { state.showBackupPanel = !state.showBackupPanel; state.showReminderPanel = false; renderHeader(); });
+        document.getElementById('btnCloseBackupPanel').addEventListener('click', () => { state.showBackupPanel = false; renderHeader(); });
+
+        document.getElementById('btnExportJson').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `lifesync-pro-backup-${getLocalDateISO()}.json`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('Backup JSON berhasil diunduh');
+        });
+
+        document.getElementById('inputImportJson').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              state.data = { ...createDefaultData(), ...parsed };
+              saveState('Data berhasil dipulihkan dari backup');
+              state.showBackupPanel = false;
+              renderAll();
+            } catch (_) {
+              showBanner('File backup JSON tidak valid.', 'error');
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById('btnResetDefault').addEventListener('click', () => {
+          showBanner('Reset semua data ke default?', 'warning', [
+            { label: 'Ya, Reset', className: 'btn-danger-soft', onClick: () => { state.data = createDefaultData(); saveState('Data direset'); hideBanner(); renderAll(); } },
+            { label: 'Batal', className: 'btn-secondary', onClick: hideBanner }
+          ]);
+        });
+
+        document.getElementById('btnPrevWeek').addEventListener('click', () => { state.weekOffset--; renderJadwal(); });
+        document.getElementById('btnNextWeek').addEventListener('click', () => { state.weekOffset++; renderJadwal(); });
+        document.getElementById('scheduleSearchInput').addEventListener('input', (e) => { state.scheduleSearch = e.target.value; renderJadwal(); });
+        document.querySelectorAll('.day-compact-btn').forEach((b) => b.addEventListener('click', () => { state.selectedDay = b.dataset.day; renderJadwal(); }));
+        document.getElementById('btnResetTodayScheduleChecks').addEventListener('click', () => {
+          (state.data.schedules[state.data.shiftMode][state.selectedDay] || []).forEach((x) => x.done = false);
+          saveState('Centang jadwal direset');
+          renderJadwal();
+        });
+        document.getElementById('btnOpenAddSchedule').addEventListener('click', () => {
+          document.getElementById('scheduleFormTitle').textContent = `Tambah Blok Jadwal (${DAY_LABELS[state.selectedDay]})`;
+          document.getElementById('scheduleEditId').value = '';
+          document.getElementById('scheduleForm').reset();
+          document.getElementById('scheduleForm').classList.remove('hidden');
+        });
+        document.getElementById('btnCancelScheduleForm').addEventListener('click', () => document.getElementById('scheduleForm').classList.add('hidden'));
+        document.getElementById('scheduleForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const editId = document.getElementById('scheduleEditId').value;
+          const time = document.getElementById('scheduleTimeInput').value.trim();
+          const category = document.getElementById('scheduleCategoryInput').value.trim() || 'Umum';
+          const title = document.getElementById('scheduleTitleInput').value.trim();
+          const note = document.getElementById('scheduleNoteInput').value.trim();
+          const list = state.data.schedules[state.data.shiftMode][state.selectedDay];
+          if (editId) {
+            const t = list.find((x) => x.id === editId);
+            if (t) Object.assign(t, { time, category, title, note });
+          } else {
+            list.push({ id: `sch-${Date.now()}`, time, category, title, note, done: false });
+          }
+          document.getElementById('scheduleForm').classList.add('hidden');
+          saveState('Jadwal disimpan');
+          renderJadwal();
+        });
+
+        document.getElementById('btnHabitPrevWeek').addEventListener('click', () => { state.habitWeekOffset--; renderHabits(); });
+        document.getElementById('btnHabitNextWeek').addEventListener('click', () => { state.habitWeekOffset++; renderHabits(); });
+        document.getElementById('habitForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('habitNameInput').value.trim();
+          const target = document.getElementById('habitTargetInput').value.trim();
+          state.data.habits.push({ id: `hab-${Date.now()}`, name, target, history: {} });
+          e.target.reset();
+          saveState('Habit ditambahkan');
+          renderHabits();
+        });
+        document.getElementById('btnResetHabitWeek').addEventListener('click', () => {
+          const mon = getWeekMonday(new Date(), state.habitWeekOffset);
+          for (let i = 0; i < 7; i++) {
+            const iso = getLocalDateISO(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i));
+            state.data.habits.forEach((h) => { if (h.history) delete h.history[iso]; });
+          }
+          saveState('Centang habit minggu ini direset');
+          renderHabits();
+        });
+
+        document.getElementById('btnOpenAddBudget').addEventListener('click', () => {
+          document.getElementById('budgetFormTitle').textContent = 'Tambah Pos Keuangan';
+          document.getElementById('budgetEditId').value = '';
+          document.getElementById('budgetForm').reset();
+          document.getElementById('budgetForm').classList.remove('hidden');
+        });
+        document.getElementById('btnCancelBudgetForm').addEventListener('click', () => document.getElementById('budgetForm').classList.add('hidden'));
+        document.getElementById('budgetForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const editId = document.getElementById('budgetEditId').value;
+          const name = document.getElementById('budgetNameInput').value.trim();
+          const allocated = Number(document.getElementById('budgetAllocatedInput').value) || 0;
+          const used = Number(document.getElementById('budgetUsedInput').value) || 0;
+          const note = document.getElementById('budgetNoteInput').value.trim();
+          if (editId) {
+            const b = state.data.budgets.find((x) => x.id === editId);
+            if (b) Object.assign(b, { name, allocated, used, note });
+          } else {
+            state.data.budgets.push({ id: `bud-${Date.now()}`, name, allocated, used, note });
+          }
+          document.getElementById('budgetForm').classList.add('hidden');
+          saveState('Pos keuangan disimpan');
+          renderKeuangan();
+        });
+        document.getElementById('btnCancelQuickTx').addEventListener('click', () => document.getElementById('budgetQuickTxForm').classList.add('hidden'));
+        document.getElementById('budgetQuickTxForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const id = document.getElementById('quickTxBudgetId').value;
+          const mode = document.getElementById('quickTxMode').value;
+          const date = document.getElementById('quickTxDateInput').value;
+          const amount = Number(document.getElementById('quickTxAmountInput').value) || 0;
+          const note = document.getElementById('quickTxNoteInput').value.trim();
+          const b = state.data.budgets.find((x) => x.id === id);
+          if (!b || amount <= 0) return;
+          if (mode === 'spend') b.used = (Number(b.used) || 0) + amount;
+          else b.allocated = (Number(b.allocated) || 0) + amount;
+          state.data.budgetLogs.unshift({ id: `log-${Date.now()}`, budgetId: b.id, budgetName: b.name, type: mode, amount, note, date });
+          document.getElementById('budgetQuickTxForm').classList.add('hidden');
+          saveState('Transaksi dicatat');
+          renderKeuangan();
+        });
+        document.getElementById('btnClearBudgetLogs').addEventListener('click', () => {
+          state.data.budgetLogs = [];
+          saveState('Riwayat transaksi dibersihkan');
+          renderKeuangan();
+        });
+
+        // Project events
+        document.getElementById('btnOpenAddProject').addEventListener('click', () => {
+          document.getElementById('projectFormTitle').textContent = 'Tambah Project Baru';
+          document.getElementById('projectEditId').value = '';
+          document.getElementById('projectForm').reset();
+          document.getElementById('projectStartInput').value = getLocalDateISO();
+          document.getElementById('projectForm').classList.remove('hidden');
+        });
+        document.getElementById('btnCancelProjectForm').addEventListener('click', () => document.getElementById('projectForm').classList.add('hidden'));
+        document.getElementById('projectSearchInput').addEventListener('input', (e) => { state.projectSearch = e.target.value; renderProjects(); });
+        document.getElementById('projectStatusFilter').addEventListener('change', (e) => { state.projectStatusFilter = e.target.value; renderProjects(); });
+        document.getElementById('projectForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const editId = document.getElementById('projectEditId').value;
+          const title = document.getElementById('projectTitleInput').value.trim();
+          const status = document.getElementById('projectStatusInput').value;
+          const startDate = document.getElementById('projectStartInput').value;
+          const endDate = document.getElementById('projectEndInput').value;
+          const detail = document.getElementById('projectDetailInput').value.trim();
+          if (editId) {
+            const p = state.data.projects.find((x) => x.id === editId);
+            if (p) Object.assign(p, { title, status, startDate, endDate, detail });
+          } else {
+            state.data.projects.unshift({ id: `prj-${Date.now()}`, title, status, startDate, endDate, detail });
+          }
+          document.getElementById('projectForm').classList.add('hidden');
+          saveState('Project disimpan');
+          renderProjects();
+        });
+
+        // Daily note events
+        document.getElementById('btnOpenAddDailyNote').addEventListener('click', () => {
+          document.getElementById('dailyNoteFormTitle').textContent = 'Tambah Catatan Harian';
+          document.getElementById('dailyNoteEditId').value = '';
+          document.getElementById('dailyNoteForm').reset();
+          document.getElementById('dailyNoteDateInput').value = getLocalDateISO();
+          document.getElementById('dailyNoteForm').classList.remove('hidden');
+        });
+        document.getElementById('btnCancelDailyNoteForm').addEventListener('click', () => document.getElementById('dailyNoteForm').classList.add('hidden'));
+        document.getElementById('dailyNoteSearchInput').addEventListener('input', (e) => { state.dailyNoteSearch = e.target.value; renderDailyNotes(); });
+        document.getElementById('dailyNoteMonthFilter').addEventListener('change', (e) => { state.dailyNoteMonthFilter = e.target.value; renderDailyNotes(); });
+        document.getElementById('dailyNoteForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const editId = document.getElementById('dailyNoteEditId').value;
+          const date = document.getElementById('dailyNoteDateInput').value || getLocalDateISO();
+          const title = document.getElementById('dailyNoteTitleInput').value.trim();
+          const story = document.getElementById('dailyNoteStoryInput').value.trim();
+          const wisdom = document.getElementById('dailyNoteWisdomInput').value.trim();
+          if (editId) {
+            const n = state.data.dailyNotes.find((x) => x.id === editId);
+            if (n) Object.assign(n, { date, title, story, wisdom });
+          } else {
+            state.data.dailyNotes.unshift({ id: `note-${Date.now()}`, date, title, story, wisdom });
+          }
+          document.getElementById('dailyNoteForm').classList.add('hidden');
+          saveState('Catatan harian disimpan');
+          renderDailyNotes();
+        });
+
+        // Horizon
+        document.querySelectorAll('.horizon-sub-btn').forEach((b) => b.addEventListener('click', () => { state.activeHorizon = b.dataset.horizon; renderHorizon(); }));
+        document.getElementById('horizonSearchInput').addEventListener('input', (e) => { state.horizonSearch = e.target.value; renderHorizon(); });
+        document.getElementById('horizonStatusFilter').addEventListener('change', (e) => { state.horizonStatus = e.target.value; renderHorizon(); });
+        document.getElementById('horizonAddForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const text = document.getElementById('horizonTextInput').value.trim();
+          const note = document.getElementById('horizonNoteInput').value.trim();
+          state.data.horizons[state.activeHorizon].unshift({ id: `hz-${Date.now()}`, text, note, completed: false });
+          e.target.reset();
+          saveState('Target ditambahkan');
+          renderHorizon();
+        });
+
+        // Prioritas
+        document.getElementById('matrixAddForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const text = document.getElementById('matrixTaskInput').value.trim();
+          const q = document.getElementById('matrixQuadrantSelect').value;
+          state.data.matrix[q].unshift({ id: `mx-${Date.now()}`, text, completed: false });
+          e.target.reset();
+          saveState('Tugas prioritas ditambahkan');
+          renderPrioritas();
+        });
+
+        // Recap
+        document.getElementById('btnPrevMonth').addEventListener('click', () => { const d = new Date(state.recapYear, state.recapMonth - 1, 1); state.recapYear = d.getFullYear(); state.recapMonth = d.getMonth(); renderRecap(); });
+        document.getElementById('btnNextMonth').addEventListener('click', () => { const d = new Date(state.recapYear, state.recapMonth + 1, 1); state.recapYear = d.getFullYear(); state.recapMonth = d.getMonth(); renderRecap(); });
+        document.getElementById('btnCurrentMonth').addEventListener('click', () => { const c = new Date(); state.recapYear = c.getFullYear(); state.recapMonth = c.getMonth(); renderRecap(); });
+      }
+
+      document.getElementById('liveDateText').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      loadState();
+      bindEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
