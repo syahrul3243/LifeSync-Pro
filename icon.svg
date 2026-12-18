@@ -1,21 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="LifeSync Pro Logo">
   <defs>
-    <linearGradient id="lifeSyncGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#1d4ed8"/>
-      <stop offset="50%" stop-color="#0d9488"/>
-      <stop offset="100%" stop-color="#10b981"/>
+    <!-- Latar belakang squircle dark grey / obsidian -->
+    <linearGradient id="bgSquircle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c2d30"/>
+      <stop offset="50%" stop-color="#1c1d20"/>
+      <stop offset="100%" stop-color="#0e0f11"/>
     </linearGradient>
+
+    <!-- Border luar metalik perak mengilap -->
+    <linearGradient id="metalBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f4f4f5"/>
+      <stop offset="22%" stop-color="#a1a1aa"/>
+      <stop offset="50%" stop-color="#3f3f46"/>
+      <stop offset="78%" stop-color="#71717a"/>
+      <stop offset="100%" stop-color="#d4d4d8"/>
+    </linearGradient>
+
+    <!-- Gradasi brushed steel untuk pita luar (Terang) -->
+    <linearGradient id="steelBright" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="25%" stop-color="#d4d4d8"/>
+      <stop offset="52%" stop-color="#71717a"/>
+      <stop offset="78%" stop-color="#e4e4e7"/>
+      <stop offset="100%" stop-color="#52525b"/>
+    </linearGradient>
+
+    <!-- Gradasi brushed steel untuk pita tengah/dalam (Gelap-Terang) -->
+    <linearGradient id="steelMid" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f4f4f5"/>
+      <stop offset="30%" stop-color="#a1a1aa"/>
+      <stop offset="60%" stop-color="#3f3f46"/>
+      <stop offset="85%" stop-color="#d4d4d8"/>
+      <stop offset="100%" stop-color="#27272a"/>
+    </linearGradient>
+
+    <!-- Gradasi teks LIFESYNC -->
+    <linearGradient id="textLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d4d4d8"/>
+    </linearGradient>
+
+    <!-- Gradasi teks PRO -->
+    <linearGradient id="textSilver" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a1a1aa"/>
+      <stop offset="100%" stop-color="#52525b"/>
+    </linearGradient>
+
+    <!-- Efek bayangan 3D agar pita metalik terangkat -->
+    <filter id="drop3D" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000000" flood-opacity="0.78"/>
+    </filter>
   </defs>
-  <rect width="120" height="120" rx="28" fill="#ffffff"/>
-  <g fill="none" stroke="url(#lifeSyncGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M 30 43 A 34 34 0 0 1 65 26"/>
-    <path d="M 88 41 A 34 34 0 0 1 83 84"/>
-    <path d="M 60 94 A 34 34 0 0 1 27 65"/>
-    <path d="M 38 49 A 24 24 0 0 1 62 36"/>
-    <path d="M 79 47 A 24 24 0 0 1 75 77"/>
-    <path d="M 58 84 A 24 24 0 0 1 36 62"/>
+
+  <!-- Base Squircle -->
+  <rect x="20" y="20" width="472" height="472" rx="112" fill="url(#bgSquircle)" stroke="url(#metalBorder)" stroke-width="11"/>
+  <!-- Inner subtle bevel highlight -->
+  <rect x="31" y="31" width="450" height="450" rx="101" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+
+  <!-- Simbol Infinity-S Sync Metalik 3D -->
+  <g filter="url(#drop3D)" transform="translate(0, -18)">
+    <!-- Loop Kiri Dalam (melengkung ke bawah-tengah) -->
+    <path d="M 190 198 C 148 205, 138 258, 178 286 C 218 312, 260 284, 290 248"
+          fill="none" stroke="url(#steelMid)" stroke-width="20" stroke-linecap="round"/>
+
+    <!-- Loop Kanan Dalam (melengkung ke atas-tengah) -->
+    <path d="M 322 282 C 364 275, 374 222, 334 194 C 294 168, 252 196, 222 232"
+          fill="none" stroke="url(#steelMid)" stroke-width="20" stroke-linecap="round"/>
+
+    <!-- Pita Utama Kiri -> Panah Kanan Atas -->
+    <path d="M 195 148 C 118 148, 86 212, 102 276 C 118 338, 188 358, 248 310 C 276 288, 294 260, 316 232"
+          fill="none" stroke="url(#steelBright)" stroke-width="28" stroke-linecap="round"/>
+
+    <!-- Pita Utama Kanan -> Panah Kiri Bawah -->
+    <path d="M 317 332 C 394 332, 426 268, 410 204 C 394 142, 324 122, 264 170 C 236 192, 218 220, 196 248"
+          fill="none" stroke="url(#steelBright)" stroke-width="28" stroke-linecap="round"/>
+
+    <!-- Highlight tipis pada lengkungan pita untuk kesan logam mengilap -->
+    <path d="M 195 148 C 118 148, 86 212, 102 276"
+          fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 317 332 C 394 332, 426 268, 410 204"
+          fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Kepala Panah Kiri Atas (menghadap ke kanan) -->
+    <polygon points="184,116 238,148 184,180 198,148" fill="url(#steelBright)"/>
+
+    <!-- Kepala Panah Kanan Bawah (menghadap ke kiri) -->
+    <polygon points="328,300 274,332 328,364 314,332" fill="url(#steelBright)"/>
   </g>
-  <polygon points="73,31 60,21 60,39" fill="#10b981"/>
-  <polygon points="77,91 91,84 78,74" fill="#0d9488"/>
-  <polygon points="27,54 21,69 37,65" fill="#1d4ed8"/>
+
+  <!-- Tipografi Bawah: LIFESYNC PRO -->
+  <text x="256" y="424" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="2.5">
+    <tspan fill="url(#textLight)">LIFESYNC</tspan>
+    <tspan dx="6" fill="url(#textSilver)" font-weight="700">PRO</tspan>
+  </text>
 </svg>
+
